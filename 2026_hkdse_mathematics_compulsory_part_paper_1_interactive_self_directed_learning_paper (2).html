@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-DSE MATH CP Paper 1 — Interactive Self-Directed Learning Paper</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Exam-style Lined Writing Pad */
+    textarea.exam-lined-pad {
+      line-height: 28px;
+      padding: 4px 12px;
+      background-color: #ffffff;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        #cbd5e1 28px
+      );
+      background-attachment: local;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 0 0.75rem 0.75rem;
+      font-size: 0.925rem;
+      color: #0f172a;
+      resize: vertical;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    textarea.exam-lined-pad:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Print-synced mirror box (hidden on screen, shown in print so textareas never clip) */
+    .print-work-mirror {
+      display: none;
+    }
+
+    /* ===================================================================== */
+    /* MULTI-PAGE A4 PRINT & PDF STYLESHEET (IFRAME & STANDALONE SAFE)       */
+    /* ===================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+
+      html,
+      body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        display: block !important;
+        position: static !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      main,
+      section,
+      article,
+      div {
+        overflow: visible !important;
+        max-height: none !important;
+      }
+
+      .no-print,
+      header,
+      aside,
+      #floating-keypad,
+      #toast-banner,
+      #print-fallback-bar,
+      textarea.exam-lined-pad {
+        display: none !important;
+      }
+
+      /* Show synced working mirror in place of textarea so multi-line working never clips */
+      .print-work-mirror {
+        display: block !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        border: 1px solid #94a3b8 !important;
+        border-radius: 6px !important;
+        padding: 8px 12px !important;
+        font-size: 12.5px !important;
+        line-height: 24px !important;
+        min-height: 96px !important;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 23px,
+          #cbd5e1 24px
+        ) !important;
+      }
+
+      /* Mode 1: Full Paper + Hints + Solutions + Marking Scheme */
+      body.print-mode-full #printable-worksheet-section {
+        display: none !important;
+      }
+      body.print-mode-full #interactive-paper-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* Mode 2: Clean Student Worksheet + Separated Answer Key */
+      body.print-mode-worksheet #interactive-paper-container {
+        display: none !important;
+      }
+      body.print-mode-worksheet #printable-worksheet-section {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+      }
+
+      article[id^="question-card-"],
+      .print-question-block {
+        display: block !important;
+        margin-bottom: 14px !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+      }
+
+      .katex-display,
+      svg,
+      table,
+      .print-avoid-break {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      svg {
+        max-width: 260px !important;
+        height: auto !important;
+      }
+
+      .print-page-break {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Top Control Bar -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Paper Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-slate-900 text-white font-extrabold px-3 py-1.5 rounded-lg text-xs sm:text-sm tracking-wider shadow-sm">
+          2026-DSE<br class="sm:hidden" /> MATH CP 1
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-lg font-bold text-slate-900 leading-tight">
+            HKDSE Mathematics Compulsory Part — Paper 1
+          </h1>
+          <p class="text-xs text-slate-500 hidden md:block">
+            Self-Directed Learning • Progressive Hints • Step-by-Step Workspace • Official Marking Scheme
+          </p>
+        </div>
+      </div>
+
+      <!-- Actions & Progress -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700">
+          <span>Done: <strong id="completed-count" class="text-blue-600">0</strong>/19</span>
+          <span class="text-slate-300">|</span>
+          <span>Marks: <strong id="earned-marks" class="text-emerald-600">0</strong>/105</span>
+        </div>
+
+        <!-- Symbol Keypad Toggle -->
+        <button
+          id="toggle-keypad-btn"
+          type="button"
+          onclick="toggleFloatingKeypad()"
+          class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg shadow-sm transition"
+          title="開啟／關閉數學符號浮動鍵盤"
+        >
+          ∠ ≡ ≅ 數學符號鍵盤
+        </button>
+
+        <!-- Expand/Collapse All Solutions -->
+        <button
+          type="button"
+          onclick="toggleAllSolutions()"
+          id="toggle-all-sol-btn"
+          class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-slate-300 transition"
+        >
+          Show All Solutions
+        </button>
+
+        <!-- Direct Print / Save Full PDF -->
+        <button
+          type="button"
+          onclick="handlePrintAction('full')"
+          class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg shadow-sm transition"
+          title="Print or Save Full Paper + Hints + Solutions + Marking Schemes as PDF"
+        >
+          🖨️ Print Full PDF
+        </button>
+
+        <!-- Direct Print / Save Worksheet PDF -->
+        <button
+          type="button"
+          onclick="handlePrintAction('worksheet')"
+          class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg shadow-sm transition"
+          title="Print or Save Clean Student Worksheet + Answer Key as PDF"
+        >
+          📄 Print Worksheet PDF
+        </button>
+
+        <!-- 100% Reliable Offline/Print File Download Fallback (for sandboxed iframes) -->
+        <button
+          type="button"
+          onclick="downloadStandalonePrintableHtml('full')"
+          class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition"
+          title="Download standalone HTML file that opens directly in your browser for guaranteed PDF printing"
+        >
+          📥 Download Printable File
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Question Jump Bar -->
+    <div class="bg-slate-50 border-t border-slate-200 px-3 sm:px-6 py-1.5 overflow-x-auto">
+      <div class="max-w-7xl mx-auto flex items-center gap-3 text-xs">
+        <span class="font-bold text-slate-500 shrink-0">Jump to:</span>
+        <div class="flex items-center gap-1 shrink-0">
+          <span class="font-semibold text-sky-700 mr-1">A(1):</span>
+          <div id="nav-pills-a1" class="flex items-center gap-1"></div>
+        </div>
+        <span class="text-slate-300">|</span>
+        <div class="flex items-center gap-1 shrink-0">
+          <span class="font-semibold text-indigo-700 mr-1">A(2):</span>
+          <div id="nav-pills-a2" class="flex items-center gap-1"></div>
+        </div>
+        <span class="text-slate-300">|</span>
+        <div class="flex items-center gap-1 shrink-0">
+          <span class="font-semibold text-purple-700 mr-1">B:</span>
+          <div id="nav-pills-b" class="flex items-center gap-1"></div>
+        </div>
+        <button
+          type="button"
+          onclick="resetAllProgress()"
+          class="ml-auto text-rose-600 hover:text-rose-800 font-semibold shrink-0 underline"
+        >
+          Reset Progress
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sandboxed Iframe Print Notice Banner (shown if browser restricts iframe printing) -->
+  <div
+    id="print-fallback-bar"
+    class="no-print hidden bg-amber-50 border-b-2 border-amber-400 px-4 py-3 text-xs sm:text-sm text-amber-950"
+  >
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <strong>Printing inside an embedded preview frame?</strong> If your browser's print dialog did not appear or only showed 1 frame, download the standalone printable file and press <kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono">Ctrl+P</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono">Cmd+P</kbd> to save all pages as PDF:
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="downloadStandalonePrintableHtml('full')"
+          class="bg-slate-900 text-white font-semibold px-3 py-1.5 rounded-lg hover:bg-slate-800"
+        >
+          📥 Download Full Paper (For PDF)
+        </button>
+        <button
+          type="button"
+          onclick="downloadStandalonePrintableHtml('worksheet')"
+          class="bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg hover:bg-emerald-800"
+        >
+          📥 Download Worksheet (For PDF)
+        </button>
+        <button
+          type="button"
+          onclick="document.getElementById('print-fallback-bar').classList.add('hidden')"
+          class="text-amber-800 hover:text-black font-bold px-2"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div
+    id="toast-banner"
+    class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    Saved!
+  </div>
+
+  <!-- Dockable Floating HKDSE Mathematical Symbol Keypad -->
+  <aside
+    id="floating-keypad"
+    class="no-print hidden fixed bottom-4 right-4 z-50 w-80 sm:w-96 bg-white border-2 border-indigo-500 rounded-2xl shadow-2xl overflow-hidden"
+  >
+    <div class="bg-indigo-600 text-white px-4 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-sm">HKDSE 數學符號鍵盤</span>
+        <span id="active-field-badge" class="text-[11px] bg-indigo-800 px-2 py-0.5 rounded-full">未選取輸入框</span>
+      </div>
+      <button
+        type="button"
+        onclick="toggleFloatingKeypad()"
+        class="text-white/80 hover:text-white font-bold text-lg leading-none px-1"
+        aria-label="Close keypad"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="grid grid-cols-4 bg-indigo-50 border-b border-indigo-100 text-xs font-semibold text-indigo-900">
+      <button type="button" onclick="switchKeypadTab('geo')" id="tab-geo" class="py-2 bg-white border-b-2 border-indigo-600 text-indigo-700">幾何與角度</button>
+      <button type="button" onclick="switchKeypadTab('alg')" id="tab-alg" class="py-2 hover:bg-white/60">代數與比較</button>
+      <button type="button" onclick="switchKeypadTab('log')" id="tab-log" class="py-2 hover:bg-white/60">邏輯與集合</button>
+      <button type="button" onclick="switchKeypadTab('pow')" id="tab-pow" class="py-2 hover:bg-white/60">次方與下標</button>
+    </div>
+
+    <div id="keypad-grid" class="p-3 grid grid-cols-5 gap-1.5 bg-white"></div>
+
+    <div class="bg-slate-50 px-3 py-2 border-t border-slate-200 text-[11px] text-slate-500 flex justify-between items-center">
+      <span>點擊輸入框後按符號直接插入游標處</span>
+      <span class="text-indigo-600 font-medium">未選框則自動複製</span>
+    </div>
+  </aside>
+
+  <!-- MAIN INTERACTIVE PAPER CONTAINER -->
+  <main id="interactive-paper-container" class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8">
+    <!-- Exam Cover & Instructions Card -->
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <div class="inline-block bg-blue-50 text-blue-700 font-bold text-xs px-2.5 py-1 rounded-md mb-2">
+            HONG KONG DIPLOMA OF SECONDARY EDUCATION EXAMINATION 2026
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            MATHEMATICS Compulsory Part — PAPER 1 (Question-Answer Book)
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Time Allowed: 2 hours 15 minutes (8:30 am – 10:45 am) • Total Marks: 105 (35 + 35 + 35)
+          </p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 max-w-sm">
+          <p class="font-bold mb-1">Self-Directed Learning Guide:</p>
+          <ul class="list-disc list-inside space-y-0.5">
+            <li>Read the question &amp; inspect the SVG diagram beside it.</li>
+            <li>Unlock <strong>Progressive Hints</strong> step-by-step if stuck.</li>
+            <li>Write steps in the <strong>Lined Writing Space</strong> &amp; check answers.</li>
+            <li>Review the <strong>Full Solution &amp; Marking Scheme</strong> (1M / 1A).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-xs text-slate-600">
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+          <span class="font-bold text-slate-800">Instructions (1)–(4):</span> This paper consists of THREE sections, A(1) (35 marks), A(2) (35 marks) and B (35 marks). Attempt ALL questions in this paper.
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+          <span class="font-bold text-slate-800">Instructions (5)–(7):</span> Unless otherwise specified, all working must be clearly shown. Numerical answers should be either exact or correct to 3 significant figures. Diagrams are not necessarily drawn to scale.
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Questions Render Target -->
+    <div id="questions-list" class="space-y-10"></div>
+  </main>
+
+  <!-- CONSOLIDATED PRINTABLE WORKSHEET (AT THE BOTTOM OF THE WEB PAGE) -->
+  <section id="printable-worksheet-section" class="max-w-5xl mx-auto px-3 sm:px-6 py-10 mt-12 border-t-4 border-slate-800">
+    <div class="bg-white border border-slate-300 rounded-2xl shadow-sm p-6 sm:p-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-slate-900 pb-5 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Consolidation &amp; Offline Practice</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">
+            2026-DSE MATH CP PAPER 1 — Consolidated Student Worksheet
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Includes all 19 questions with SVG diagrams, lined working spaces, and a separated Answer Key at the end.
+          </p>
+        </div>
+        <div class="no-print flex flex-wrap gap-2">
+          <button
+            type="button"
+            onclick="handlePrintAction('worksheet')"
+            class="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition"
+          >
+            📄 Print Worksheet PDF
+          </button>
+          <button
+            type="button"
+            onclick="downloadStandalonePrintableHtml('worksheet')"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition"
+          >
+            📥 Download Worksheet File
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-sm border border-slate-300 rounded-xl p-4 bg-slate-50">
+        <div><strong>Name:</strong> ___________________________</div>
+        <div><strong>Class / No.:</strong> ______________________</div>
+        <div><strong>Score:</strong> ____________ / 105</div>
+      </div>
+
+      <div id="worksheet-questions-container" class="space-y-8"></div>
+
+      <!-- Separated Answer Key (Starts on New Page when Printed) -->
+      <div class="print-page-break mt-14 pt-8 border-t-2 border-dashed border-slate-400">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-extrabold text-slate-900">
+            2026-DSE MATH CP PAPER 1 — Consolidated Numerical &amp; Algebraic Answer Key
+          </h3>
+          <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">For Self-Checking</span>
+        </div>
+        <div id="worksheet-answer-key" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAVASCRIPT DATA & INTERACTIVE ENGINE -->
+  <script>
+    // =========================================================================
+    // 1. INLINE SVG DIAGRAMS (Question 8 & Question 17)
+    // =========================================================================
+    const SVG_DIAGRAMS = {
+      q8: `
+        <svg viewBox="0 0 360 265" class="w-full max-w-[340px] h-auto mx-auto bg-white border border-slate-200 rounded-xl p-2 shadow-sm" role="img" aria-label="Figure 1 for Question 8">
+          <line x1="28" y1="225" x2="332" y2="225" stroke="#0f172a" stroke-width="2" />
+          <line x1="28" y1="225" x2="96" y2="24" stroke="#0f172a" stroke-width="2" />
+          <line x1="96" y1="24" x2="222" y2="225" stroke="#0f172a" stroke-width="2" />
+          <line x1="28" y1="225" x2="256" y2="75" stroke="#0f172a" stroke-width="2" />
+          <line x1="256" y1="75" x2="332" y2="225" stroke="#0f172a" stroke-width="2" />
+
+          <!-- Parallel arrows on BD and EF -->
+          <path d="M 183 163 L 191 163 L 187 170" fill="none" stroke="#2563eb" stroke-width="1.8" />
+          <path d="M 289 145 L 297 145 L 293 152" fill="none" stroke="#2563eb" stroke-width="1.8" />
+
+          <!-- Equal tick marks on BC and EF -->
+          <line x1="122" y1="219" x2="128" y2="231" stroke="#dc2626" stroke-width="2" />
+          <line x1="288" y1="153" x2="300" y2="147" stroke="#dc2626" stroke-width="2" />
+
+          <circle cx="96" cy="24" r="3" fill="#0f172a" />
+          <circle cx="222" cy="225" r="3" fill="#0f172a" />
+          <circle cx="28" cy="225" r="3" fill="#0f172a" />
+          <circle cx="163" cy="131" r="3.2" fill="#2563eb" />
+          <circle cx="332" cy="225" r="3" fill="#0f172a" />
+          <circle cx="256" cy="75" r="3" fill="#0f172a" />
+
+          <text x="92" y="17" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">A</text>
+          <text x="155" y="123" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">D</text>
+          <text x="256" y="66" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">F</text>
+          <text x="14" y="232" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">C</text>
+          <text x="218" y="244" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">B</text>
+          <text x="332" y="244" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">E</text>
+
+          <text x="197" y="176" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#2563eb">8 cm</text>
+          <text x="265" y="218" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#475569">6 cm</text>
+          <text x="180" y="258" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" font-weight="bold" fill="#0f172a">Figure 1</text>
+        </svg>
+      `,
+      q17: `
+        <svg viewBox="0 0 400 245" class="w-full max-w-[380px] h-auto mx-auto bg-white border border-slate-200 rounded-xl p-2 shadow-sm" role="img" aria-label="Figure 2 for Question 17">
+          <polygon points="52,115 375,115 335,215 15,215" fill="#f8fafc" stroke="#475569" stroke-width="1.6" stroke-dasharray="10,4,2,4" />
+          <line x1="85" y1="168" x2="318" y2="188" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="5,4" />
+          <line x1="85" y1="168" x2="306" y2="95" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="5,4" />
+
+          <line x1="85" y1="168" x2="148" y2="30" stroke="#0f172a" stroke-width="2" />
+          <line x1="85" y1="168" x2="195" y2="205" stroke="#0f172a" stroke-width="2" />
+          <line x1="148" y1="30" x2="195" y2="205" stroke="#0f172a" stroke-width="2" />
+          <line x1="148" y1="30" x2="306" y2="95" stroke="#0f172a" stroke-width="2" />
+          <line x1="195" y1="205" x2="318" y2="188" stroke="#0f172a" stroke-width="2" />
+          <line x1="306" y1="95" x2="318" y2="188" stroke="#0f172a" stroke-width="2" />
+
+          <circle cx="85" cy="168" r="3" fill="#0f172a" />
+          <circle cx="148" cy="30" r="3" fill="#0f172a" />
+          <circle cx="195" cy="205" r="3" fill="#0f172a" />
+          <circle cx="318" cy="188" r="3" fill="#0f172a" />
+          <circle cx="306" cy="95" r="3" fill="#0f172a" />
+
+          <text x="68" y="173" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">V</text>
+          <text x="145" y="22" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">D</text>
+          <text x="190" y="224" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">A</text>
+          <text x="323" y="196" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">B</text>
+          <text x="311" y="92" font-family="Times New Roman, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">C</text>
+
+          <text x="150" y="125" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#2563eb">70 cm</text>
+          <text x="225" y="55" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#2563eb">100 cm</text>
+          <text x="250" y="210" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#2563eb">90 cm</text>
+          <text x="200" y="238" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" font-weight="bold" fill="#0f172a">Figure 2</text>
+        </svg>
+      `
+    };
+
+    // =========================================================================
+    // 2. COMPLETE 19-QUESTION DATABASE (2026-DSE-MATH-CP PAPER 1)
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        section: "A(1)",
+        marks: 3,
+        topic: "Change of Subject of Formula",
+        promptHtml: `
+          <p>Make $m$ the subject of the formula</p>
+          <div class="my-2">$$\\frac{m}{2} - 1 = \\frac{5m - n}{3}$$</div>
+        `,
+        hints: [
+          "Multiply every term on both sides by the L.C.M. of $2$ and $3$, which is $6$, to clear the fractions.",
+          "Expand the brackets: $3m - 6 = 2(5m - n) \\implies 3m - 6 = 10m - 2n$. Group all $m$ terms on one side and divide by $7$."
+        ],
+        subInputs: [
+          {
+            key: "ans",
+            label: "Subject formula $m =$",
+            placeholder: "e.g. (2n - 6) / 7",
+            accept: ["(2n-6)/7", "2(n-3)/7", "(2(n-3))/7", "(-6+2n)/7", "(6-2n)/-7"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p>$$\\begin{aligned}
+              \\frac{m}{2} - 1 &= \\frac{5m - n}{3} \\\\
+              6\\left(\\frac{m}{2} - 1\\right) &= 6\\left(\\frac{5m - n}{3}\\right) && \\text{[1M: Multiply by 6]} \\\\
+              3m - 6 &= 10m - 2n \\\\
+              2n - 6 &= 10m - 3m && \\text{[1M: Group } m \\text{ terms on one side]} \\\\
+              7m &= 2n - 6 \\\\
+              m &= \\frac{2n - 6}{7} \\quad \\left(\\text{or } \\frac{2(n-3)}{7}\\right) && \\text{[1A]}
+            \\end{aligned}$$</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "For clearing fractions properly ($3m - 6 = 10m - 2n$)." },
+          { code: "1M", desc: "For putting $m$ terms on one side ($7m = 2n - 6$)." },
+          { code: "1A", desc: "Correct final expression $m = \\frac{2n-6}{7}$ (accept $\\frac{2(n-3)}{7}$)." }
+        ],
+        shortAnswer: "$m = \\frac{2n-6}{7}$"
+      },
+      {
+        id: 2,
+        section: "A(1)",
+        marks: 3,
+        topic: "Laws of Indices",
+        promptHtml: `
+          <p>Simplify $\\dfrac{(uv^2)^5}{u^7 v^{-3}}$ and express your answer with positive indices.</p>
+        `,
+        hints: [
+          "Apply $(ab)^n = a^n b^n$ and $(a^m)^n = a^{mn}$ to the numerator: $(uv^2)^5 = u^5 v^{10}$.",
+          "Apply $\\frac{a^p}{a^q} = a^{p-q}$: $u^{5-7} v^{10 - (-3)} = u^{-2} v^{13}$, then rewrite $u^{-2}$ with a positive index."
+        ],
+        subInputs: [
+          {
+            key: "ans",
+            label: "Simplified expression:",
+            placeholder: "e.g. v¹³/u² or v^13/u^2",
+            accept: ["v^13/u^2", "v¹³/u²", "(v^13)/(u^2)"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p>$$\\begin{aligned}
+              \\frac{(uv^2)^5}{u^7 v^{-3}} &= \\frac{u^5 v^{10}}{u^7 v^{-3}} && \\text{[1M: } (ab)^n = a^n b^n \\text{ or } (a^m)^n = a^{mn}\\text{]} \\\\
+              &= u^{5-7} v^{10-(-3)} && \\text{[1M: } \\frac{a^p}{a^q} = a^{p-q} \\text{ or } a^{-n} = \\frac{1}{a^n}\\text{]} \\\\
+              &= u^{-2} v^{13} \\\\
+              &= \\frac{v^{13}}{u^2} && \\text{[1A]}
+            \\end{aligned}$$</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "For $(uv^2)^5 = u^5 v^{10}$." },
+          { code: "1M", desc: "For applying $\\frac{a^p}{a^q} = a^{p-q}$ or $v^{-3} = \\frac{1}{v^3}$." },
+          { code: "1A", desc: "Correct final answer $\\frac{v^{13}}{u^2}$ with positive indices." }
+        ],
+        shortAnswer: "$\\frac{v^{13}}{u^2}$"
+      },
+      {
+        id: 3,
+        section: "A(1)",
+        marks: 3,
+        topic: "Coordinate Geometry & Perpendicular Lines",
+        promptHtml: `
+          <p>The coordinates of the points $P$ and $Q$ are $(-6, 5)$ and $(2, 1)$ respectively. $P$ is translated downwards by $r$ units to $R$.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>Write down, in terms of $r$, the coordinates of $R$.</li>
+            <li>Find $r$ such that $\\angle PQR = 90^\\circ$.</li>
+          </ol>
+        `,
+        hints: [
+          "Translating downwards by $r$ units keeps the $x$-coordinate at $-6$ and subtracts $r$ from the $y$-coordinate: $R(-6, 5 - r)$.",
+          "Since $\\angle PQR = 90^\\circ$, $PQ \\perp QR$, so $m_{PQ} \\times m_{QR} = -1$."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Coordinates of $R$:",
+            placeholder: "e.g. (-6, 5-r)",
+            accept: ["(-6,5-r)", "(-6,-r+5)"]
+          },
+          {
+            key: "b",
+            label: "(b) Value of $r =$",
+            placeholder: "e.g. 20",
+            accept: ["20", "r=20"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> The coordinates of $R$ are $(-6, 5 - r)$. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p><strong>(b)</strong> Since $\\angle PQR = 90^\\circ$, we have $PQ \\perp QR$:</p>
+            <p>$$\\begin{aligned}
+              m_{PQ} \\times m_{QR} &= -1 \\\\
+              \\frac{1 - 5}{2 - (-6)} \\times \\frac{(5 - r) - 1}{-6 - 2} &= -1 && \\text{[1M: Product of slopes } = -1\\text{]} \\\\
+              \\left(-\\frac{4}{8}\\right) \\times \\left(\\frac{4 - r}{-8}\\right) &= -1 \\\\
+              \\frac{4 - r}{16} &= -1 \\\\
+              4 - r &= -16 \\\\
+              r &= 20 && \\text{[1A]}
+            \\end{aligned}$$</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1A", desc: "(a) Correct coordinates $(-6, 5-r)$." },
+          { code: "1M", desc: "(b) Using $m_{PQ} \\times m_{QR} = -1$ (or Pythagoras' theorem $PQ^2 + QR^2 = PR^2$)." },
+          { code: "1A", desc: "(b) Correct value $r = 20$." }
+        ],
+        shortAnswer: "(a) $(-6, 5-r)$ &nbsp;&nbsp; (b) $r = 20$"
+      },
+      {
+        id: 4,
+        section: "A(1)",
+        marks: 4,
+        topic: "Factorization of Polynomials",
+        promptHtml: `
+          <p>Factorize</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>$5x^2y + 17xy - 12y$,</li>
+            <li>$5x^2y + 17xy - 12y - 10x + 6$.</li>
+          </ol>
+        `,
+        hints: [
+          "In (a), extract the common factor $y$ first: $y(5x^2 + 17x - 12)$, then factorize the quadratic using the cross-method.",
+          "In (b), rewrite $-10x + 6 = -2(5x - 3)$ and extract the common factor $(5x - 3)$."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Factorized form:",
+            placeholder: "e.g. y(5x-3)(x+4)",
+            accept: ["y(5x-3)(x+4)", "y(x+4)(5x-3)", "(5x-3)(x+4)y", "(x+4)(5x-3)y"]
+          },
+          {
+            key: "b",
+            label: "(b) Factorized form:",
+            placeholder: "e.g. (5x-3)(xy+4y-2)",
+            accept: ["(5x-3)(xy+4y-2)", "(xy+4y-2)(5x-3)", "(5x-3)(y(x+4)-2)"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong></p>
+            <p>$$\\begin{aligned}
+              5x^2y + 17xy - 12y &= y(5x^2 + 17x - 12) && \\text{[1M: Extract common factor } y\\text{]} \\\\
+              &= y(5x - 3)(x + 4) && \\text{[1A]}
+            \\end{aligned}$$</p>
+            <p><strong>(b)</strong></p>
+            <p>$$\\begin{aligned}
+              5x^2y + 17xy - 12y - 10x + 6 &= y(5x - 3)(x + 4) - 2(5x - 3) && \\text{[1M: Grouping terms]} \\\\
+              &= (5x - 3)[y(x + 4) - 2] \\\\
+              &= (5x - 3)(xy + 4y - 2) && \\text{[1A]}
+            \\end{aligned}$$</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "(a) Extracting common factor $y$." },
+          { code: "1A", desc: "(a) Correct factorization $y(5x-3)(x+4)$." },
+          { code: "1M", desc: "(b) Using result of (a) and writing $-10x+6 = -2(5x-3)$." },
+          { code: "1A", desc: "(b) Correct factorization $(5x-3)(xy+4y-2)$." }
+        ],
+        shortAnswer: "(a) $y(5x-3)(x+4)$ &nbsp;&nbsp; (b) $(5x-3)(xy+4y-2)$"
+      },
+      {
+        id: 5,
+        section: "A(1)",
+        marks: 4,
+        topic: "Linear Equations in Two Unknowns / Percentages",
+        promptHtml: `
+          <p>The sum of the number of blue pens and the number of red pens in a box is $795$. If $123$ blue pens are taken out from the box, then the number of blue pens in the box is $25\\%$ less than the number of red pens in the box. Find the number of red pens in the box.</p>
+        `,
+        hints: [
+          "Let $b$ and $r$ be the original numbers of blue pens and red pens respectively, so $b + r = 795$.",
+          "After taking out $123$ blue pens, $b - 123 = (1 - 25\\%)r = 0.75r$. Substitute $b = 795 - r$ and solve for $r$."
+        ],
+        subInputs: [
+          {
+            key: "ans",
+            label: "Number of red pens:",
+            placeholder: "e.g. 384",
+            accept: ["384"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p>Let $b$ and $r$ be the numbers of blue pens and red pens in the box respectively.</p>
+            <p>$$\\begin{cases}
+              b + r = 795 & \\text{--- (1)} \\\\
+              b - 123 = (1 - 25\\%)r & \\text{--- (2)}
+            \\end{cases} \\quad \\text{[1M + 1M]}$$</p>
+            <p>From (2), $b = 0.75r + 123$. Substitute into (1):</p>
+            <p>$$\\begin{aligned}
+              (0.75r + 123) + r &= 795 && \\text{[1M: Solving simultaneous equations]} \\\\
+              1.75r &= 672 \\\\
+              r &= \\frac{672}{1.75} = 384 && \\text{[1A]}
+            \\end{aligned}$$</p>
+            <p>Thus, the number of red pens in the box is $384$.</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "Equation $b + r = 795$ (or expressing blue pens as $795 - r$)." },
+          { code: "1M", desc: "Equation $b - 123 = (1 - 25\\%)r$." },
+          { code: "1M", desc: "Eliminating $b$ to obtain $1.75r = 672$." },
+          { code: "1A", desc: "Correct answer $384$." }
+        ],
+        shortAnswer: "$384$"
+      },
+      {
+        id: 6,
+        section: "A(1)",
+        marks: 4,
+        topic: "Compound Linear Inequalities",
+        promptHtml: `
+          <p>Consider the compound inequality</p>
+          <div class="my-2">$$3x - 4 < 5 \\le \\frac{2 - 7x}{6} \\qquad \\cdots\\cdots (*).$$</div>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>Solve $(*)$.</li>
+            <li>Write down the greatest integer satisfying $(*)$.</li>
+          </ol>
+        `,
+        hints: [
+          "Split $(*)$ into two inequalities connected by 'AND': $3x - 4 < 5$ AND $5 \\le \\frac{2 - 7x}{6}$.",
+          "Solving both gives $x < 3$ AND $x \\le -4$. Take their intersection."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Solution of $(*)$:",
+            placeholder: "e.g. x ≤ -4 or x <= -4",
+            accept: ["x≤-4", "x<=-4", "-4≥x", "-4>=x"]
+          },
+          {
+            key: "b",
+            label: "(b) Greatest integer:",
+            placeholder: "e.g. -4",
+            accept: ["-4"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> Solving $3x - 4 < 5$: $3x < 9 \\implies x < 3$. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p>Solving $5 \\le \\frac{2 - 7x}{6}$:</p>
+            <p>$$\\begin{aligned}
+              30 &\\le 2 - 7x \\\\
+              7x &\\le -28 && \\text{[1M: Grouping } x \\text{ terms]} \\\\
+              x &\\le -4
+            \\end{aligned}$$</p>
+            <p>Since both inequalities must be satisfied simultaneously, the solution of $(*)$ is $x \\le -4$. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p><strong>(b)</strong> The greatest integer satisfying $(*)$ is $-4$. <span class="font-bold text-blue-700">[1A]</span></p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1A", desc: "(a) Solving first inequality to get $x < 3$." },
+          { code: "1M", desc: "(a) Solving second inequality ($7x \\le -28$)." },
+          { code: "1A", desc: "(a) Combined solution $x \\le -4$." },
+          { code: "1A", desc: "(b) Greatest integer $-4$." }
+        ],
+        shortAnswer: "(a) $x \\le -4$ &nbsp;&nbsp; (b) $-4$"
+      },
+      {
+        id: 7,
+        section: "A(1)",
+        marks: 4,
+        topic: "Percentages (Profit, Discount & Cost)",
+        promptHtml: `
+          <p>A profit of $\\$162$ is made by selling a ring at a discount of $15\\%$ on its marked price. The marked price of the ring is $\\$270$ above its cost. Find the percentage profit.</p>
+        `,
+        hints: [
+          "Let $\\$C$ be the cost. Then Marked Price $= \\$(C + 270)$ and Selling Price $= \\$(C + 162)$.",
+          "Solve $(C + 270)(1 - 15\\%) = C + 162$ to find $C = 450$, then compute $\\frac{162}{C} \\times 100\\%$."
+        ],
+        subInputs: [
+          {
+            key: "ans",
+            label: "Percentage profit:",
+            placeholder: "e.g. 36%",
+            accept: ["36%", "36"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p>Let $\\$C$ be the cost of the ring. Then Marked Price $= \\$(C + 270)$ and Selling Price $= \\$(C + 162)$.</p>
+            <p>$$\\begin{aligned}
+              (C + 270)(1 - 15\\%) &= C + 162 && \\text{[1M + 1A]} \\\\
+              0.85C + 229.5 &= C + 162 \\\\
+              0.15C &= 67.5 \\\\
+              C &= 450
+            \\end{aligned}$$</p>
+            <p>The percentage profit is:</p>
+            <p>$$\\frac{162}{450} \\times 100\\% = 36\\% \\quad \\text{[1M + 1A]}$$</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "Setting up selling price using $15\\%$ discount on marked price." },
+          { code: "1A", desc: "Correct equation $(C + 270)(1 - 15\\%) = C + 162$." },
+          { code: "1M", desc: "Formula $\\frac{\\text{Profit}}{\\text{Cost}} \\times 100\\%$." },
+          { code: "1A", desc: "Correct percentage profit $36\\%$." }
+        ],
+        shortAnswer: "$36\\%$"
+      },
+      {
+        id: 8,
+        section: "A(1)",
+        marks: 5,
+        topic: "Similar & Congruent Triangles",
+        svgKey: "q8",
+        promptHtml: `
+          <p>In Figure 1, $ABC$ is a triangle. $D$ is a point lying on $AB$. Let $E$ and $F$ be points lying on $CB$ produced and $CD$ produced respectively such that $BD // EF$ and $BC = EF$. It is given that $BD = 8\\text{ cm}$ and $BE = 6\\text{ cm}$.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>By considering a pair of similar triangles, find the length of $BC$.</li>
+            <li>Suppose that $AD = 10\\text{ cm}$. Prove that $\\triangle ABC \\cong \\triangle CEF$.</li>
+          </ol>
+        `,
+        hints: [
+          "In (a), since $BD // EF$, $\\triangle CBD \\sim \\triangle CEF$ (AAA), so $\\frac{BC}{BC + 6} = \\frac{8}{BC}$. Solve $BC^2 - 8BC - 48 = 0$.",
+          "In (b), $AB = AD + BD = 10 + 8 = 18\\text{ cm}$ and $CE = BC + BE = 12 + 6 = 18\\text{ cm}$, so $AB = CE$. Use $\\angle ABC = \\angle CEF$ (corr. $\\angle$s, $BD // EF$) and $BC = EF$ for SAS."
+        ],
+        hasGeoProofSelectors: true,
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Length of $BC$ (in cm):",
+            placeholder: "e.g. 12 or 12 cm",
+            accept: ["12", "12cm"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> Since $BD // EF$, we have $\\triangle CBD \\sim \\triangle CEF$ (AAA). <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>$$\\begin{aligned}
+              \\frac{BC}{EC} &= \\frac{BD}{EF} \\\\
+              \\frac{BC}{BC + 6} &= \\frac{8}{BC} && \\text{(since } BC = EF\\text{)} \\quad \\text{[1M]} \\\\
+              BC^2 &= 8BC + 48 \\\\
+              BC^2 - 8BC - 48 &= 0 \\\\
+              (BC - 12)(BC + 4) &= 0 \\\\
+              BC &= 12\\text{ cm} \\quad \\text{or} \\quad BC = -4\\text{ (rejected)} && \\text{[1A]}
+            \\end{aligned}$$</p>
+            <p><strong>(b)</strong> Note that $AB = AD + BD = 10 + 8 = 18\\text{ cm}$ and $CE = BC + BE = 12 + 6 = 18\\text{ cm}$.</p>
+            <p>In $\\triangle ABC$ and $\\triangle CEF$:</p>
+            <ul class="list-disc list-inside ml-2 space-y-1">
+              <li>$AB = CE$ &nbsp; ($= 18\\text{ cm}$)</li>
+              <li>$\\angle ABC = \\angle CEF$ &nbsp; (corr. $\\angle$s, $BD // EF$)</li>
+              <li>$BC = EF$ &nbsp; (given)</li>
+            </ul>
+            <p>$\\therefore \\triangle ABC \\cong \\triangle CEF$ (SAS). <span class="font-bold text-blue-700">[2: Complete proof with reasons]</span></p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "(a) Identifying $\\triangle CBD \\sim \\triangle CEF$." },
+          { code: "1M", desc: "(a) Setting up $\\frac{BC}{BC+6} = \\frac{8}{BC}$." },
+          { code: "1A", desc: "(a) Correct length $BC = 12\\text{ cm}$." },
+          { code: "2", desc: "(b) Complete proof of $\\triangle ABC \\cong \\triangle CEF$ (SAS) with valid reasons (1 mark if incomplete)." }
+        ],
+        shortAnswer: "(a) $12\\text{ cm}$ &nbsp;&nbsp; (b) Proof by SAS ($AB = CE = 18\\text{ cm}$, $\\angle ABC = \\angle CEF$, $BC = EF$)"
+      },
+      {
+        id: 9,
+        section: "A(1)",
+        marks: 5,
+        topic: "Statistics (Frequency & Cumulative Frequency)",
+        promptHtml: `
+          <p>The frequency distribution table and the cumulative frequency distribution table below show the distribution of the weights of $20$ apples.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3 text-xs sm:text-sm">
+            <table class="w-full border-collapse border border-slate-300 text-center bg-white">
+              <thead class="bg-slate-100 font-bold">
+                <tr>
+                  <th class="border border-slate-300 p-2">Weight (grams)</th>
+                  <th class="border border-slate-300 p-2">Frequency</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="border border-slate-300 p-1.5">$91 - 100$</td><td class="border border-slate-300 p-1.5">$2$</td></tr>
+                <tr><td class="border border-slate-300 p-1.5">$101 - 110$</td><td class="border border-slate-300 p-1.5">$a$</td></tr>
+                <tr><td class="border border-slate-300 p-1.5">$111 - 120$</td><td class="border border-slate-300 p-1.5">$6$</td></tr>
+                <tr><td class="border border-slate-300 p-1.5">$121 - 130$</td><td class="border border-slate-300 p-1.5">$7$</td></tr>
+                <tr><td class="border border-slate-300 p-1.5">$131 - 140$</td><td class="border border-slate-300 p-1.5">$h$</td></tr>
+              </tbody>
+            </table>
+            <table class="w-full border-collapse border border-slate-300 text-center bg-white">
+              <thead class="bg-slate-100 font-bold">
+                <tr>
+                  <th class="border border-slate-300 p-2">Weight less than (grams)</th>
+                  <th class="border border-slate-300 p-2">Cumulative frequency</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="border border-slate-300 p-1.5">$100.5$</td><td class="border border-slate-300 p-1.5">$2$</td></tr>
+                <tr><td class="border border-slate-300 p-1.5">$110.5$</td><td class="border border-slate-300 p-1.5">$6$</td></tr>
+                <tr><td class="border border-slate-300 p-1.5">$120.5$</td><td class="border border-slate-300 p-1.5">$12$</td></tr>
+                <tr><td class="border border-slate-300 p-1.5">$130.5$</td><td class="border border-slate-300 p-1.5">$b$</td></tr>
+                <tr><td class="border border-slate-300 p-1.5">$140.5$</td><td class="border border-slate-300 p-1.5">$k$</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="list-[lower-alpha] list-inside space-y-1">
+            <li>Find $a$ and $b$.</li>
+            <li>Find the mean of the distribution.</li>
+          </ol>
+        `,
+        hints: [
+          "From the cumulative frequency table, $a = 6 - 2 = 4$ and $b = 12 + 7 = 19$.",
+          "Since there are $20$ apples, $h = 20 - 19 = 1$. Multiply the class marks ($95.5, 105.5, 115.5, 125.5, 135.5$) by their frequencies and divide by $20$."
+        ],
+        subInputs: [
+          {
+            key: "a_val",
+            label: "(a) Value of $a =$",
+            placeholder: "e.g. 4",
+            accept: ["4"]
+          },
+          {
+            key: "b_val",
+            label: "(a) Value of $b =$",
+            placeholder: "e.g. 19",
+            accept: ["19"]
+          },
+          {
+            key: "mean",
+            label: "(b) Mean weight (in grams):",
+            placeholder: "e.g. 116",
+            accept: ["116", "116g"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> $a = 6 - 2 = 4$ <span class="font-bold text-blue-700">[1A]</span> and $b = 12 + 7 = 19$ <span class="font-bold text-blue-700">[1A]</span>.</p>
+            <p><strong>(b)</strong> Since there are $20$ apples, $k = 20$, so $h = 20 - 19 = 1$. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p>$$\\begin{aligned}
+              \\text{Mean} &= \\frac{95.5(2) + 105.5(4) + 115.5(6) + 125.5(7) + 135.5(1)}{20} && \\text{[1M]} \\\\
+              &= \\frac{2320}{20} = 116\\text{ g} && \\text{[1A]}
+            \\end{aligned}$$</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1A", desc: "(a) Correct value $a = 4$." },
+          { code: "1A", desc: "(a) Correct value $b = 19$." },
+          { code: "1A", desc: "(b) Finding $h = 1$ (from total frequency $20$)." },
+          { code: "1M", desc: "(b) Correct weighted mean formula using class marks." },
+          { code: "1A", desc: "(b) Correct mean $116\\text{ g}$." }
+        ],
+        shortAnswer: "(a) $a = 4, \\; b = 19$ &nbsp;&nbsp; (b) $116\\text{ g}$"
+      },
+      {
+        id: 10,
+        section: "A(2)",
+        marks: 6,
+        topic: "Stem-and-Leaf Diagram, IQR & Probability",
+        promptHtml: `
+          <p>The stem-and-leaf diagram below shows the distribution of the numbers of driving hours of a group of taxi drivers in a week.</p>
+          <div class="my-3 overflow-x-auto">
+            <table class="mx-auto border border-slate-300 bg-white text-sm font-mono">
+              <thead class="bg-slate-100 border-b border-slate-300">
+                <tr>
+                  <th class="px-4 py-2 border-r border-slate-300 text-right">Stem (tens)</th>
+                  <th class="px-4 py-2 text-left">Leaf (units)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr><td class="px-4 py-1.5 border-r border-slate-300 text-right font-bold">2</td><td class="px-4 py-1.5 tracking-widest">5 6 9</td></tr>
+                <tr><td class="px-4 py-1.5 border-r border-slate-300 text-right font-bold">3</td><td class="px-4 py-1.5 tracking-widest">2 3 3 6 6 7 8</td></tr>
+                <tr><td class="px-4 py-1.5 border-r border-slate-300 text-right font-bold">4</td><td class="px-4 py-1.5 tracking-widest">0 0 2 5 5 7 7 7</td></tr>
+                <tr><td class="px-4 py-1.5 border-r border-slate-300 text-right font-bold">5</td><td class="px-4 py-1.5 tracking-widest">$w$</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The ratio of the range to the inter-quartile range of the distribution is $7 : 3$.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>Find $w$.</li>
+            <li>
+              <ol class="list-[lower-roman] list-inside ml-4 space-y-1">
+                <li>Write down the mode of the distribution.</li>
+                <li>If two taxi drivers are randomly selected from the group, find the probability that the mean of their numbers of driving hours in the week exceeds the mode of the distribution.</li>
+              </ol>
+            </li>
+          </ol>
+        `,
+        hints: [
+          "There are $19$ data values: $Q_1 = 33$ ($5\\text{th}$ datum) and $Q_3 = 45$ ($15\\text{th}$ datum), so $\\text{IQR} = 12$. Use $\\frac{(50 + w) - 25}{12} = \\frac{7}{3}$.",
+          "In (b)(ii), the mean of two drivers exceeds $47$ iff the sum of their driving hours strictly exceeds $94$ (note: $47 + 47 = 94$ does not exceed $94$!)."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Value of $w =$",
+            placeholder: "e.g. 3",
+            accept: ["3"]
+          },
+          {
+            key: "bi",
+            label: "(b)(i) Mode (in hours):",
+            placeholder: "e.g. 47",
+            accept: ["47", "47hours"]
+          },
+          {
+            key: "bii",
+            label: "(b)(ii) Probability:",
+            placeholder: "e.g. 2/57",
+            accept: ["2/57", "6/171"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> There are $19$ data values in total. $Q_1 = 33$ and $Q_3 = 45$, so $\\text{IQR} = 45 - 33 = 12$. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p>$$\\frac{(50 + w) - 25}{12} = \\frac{7}{3} \\implies 25 + w = 28 \\implies w = 3 \\quad \\text{[1M + 1A]}$$</p>
+            <p><strong>(b)(i)</strong> The mode of the distribution is $47\\text{ hours}$. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p><strong>(b)(ii)</strong> For the mean of two drivers' driving hours to exceed $47$, the sum of their driving hours must strictly exceed $2 \\times 47 = 94$.</p>
+            <p>Only pairs combining $53$ with $\{47, 47, 47, 45, 45, 42\}$ have sum $> 94$ ($6$ pairs in total, since $47 + 47 = 94$ is not $> 94$):</p>
+            <p>$$\\text{Required probability} = \\frac{6}{\\binom{19}{2}} = \\frac{6}{171} = \\frac{2}{57} \\quad \\text{[1M + 1A]}$$</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1A", desc: "(a) Finding $\\text{IQR} = 45 - 33 = 12$." },
+          { code: "1M", desc: "(a) Setting up $\\frac{(50+w)-25}{12} = \\frac{7}{3}$." },
+          { code: "1A", desc: "(a) Correct value $w = 3$." },
+          { code: "1A", desc: "(b)(i) Mode $= 47$ (or $47\\text{ hours}$)." },
+          { code: "1M", desc: "(b)(ii) Identifying pairs with sum $> 94$ divided by $C^{19}_2$." },
+          { code: "1A", desc: "(b)(ii) Correct probability $\\frac{2}{57}$." }
+        ],
+        shortAnswer: "(a) $w = 3$ &nbsp;&nbsp; (b)(i) $47\\text{ hours}$ &nbsp;&nbsp; (b)(ii) $\\frac{2}{57}$"
+      },
+      {
+        id: 11,
+        section: "A(2)",
+        marks: 6,
+        topic: "Partial Variation & Quadratic Graph",
+        promptHtml: `
+          <p>It is given that $f(x)$ partly varies as $x^2$ and is partly constant. Suppose that $f(4) = 0$ and $f(8) = -9$. Denote the graph of $y = f(x)$ by $\\Gamma$.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>Find the $y$-intercept of $\\Gamma$.</li>
+            <li>$\\Gamma$ cuts the $x$-axis at the points $U$ and $V$ while $\\Gamma$ cuts the $y$-axis at the point $W$. Find the perimeter of $\\triangle UVW$.</li>
+          </ol>
+        `,
+        hints: [
+          "Write $f(x) = ax^2 + b$. Substitute $f(4) = 0 \\implies 16a + b = 0$ and $f(8) = -9 \\implies 64a + b = -9$ to get $a = -\\frac{3}{16}$ and $b = 3$.",
+          "Solve $-\\frac{3}{16}x^2 + 3 = 0 \\implies x = \\pm 4$, so $U(-4, 0)$, $V(4, 0)$, $W(0, 3)$."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) $y$-intercept of $\\Gamma$:",
+            placeholder: "e.g. 3",
+            accept: ["3"]
+          },
+          {
+            key: "b",
+            label: "(b) Perimeter of $\\triangle UVW$:",
+            placeholder: "e.g. 18",
+            accept: ["18"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> Let $f(x) = ax^2 + b$, where $a, b$ are non-zero constants. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p>$$\\begin{cases} 16a + b = 0 \\\\ 64a + b = -9 \\end{cases} \\implies 48a = -9 \\implies a = -\\frac{3}{16}, \\quad b = 3 \\quad \\text{[1M + 1A]}$$</p>
+            <p>Therefore, the $y$-intercept of $\\Gamma$ is $3$.</p>
+            <p><strong>(b)</strong> Setting $f(x) = 0$: $-\\frac{3}{16}x^2 + 3 = 0 \\implies x = \\pm 4$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>Thus $U(-4, 0)$, $V(4, 0)$ and $W(0, 3)$, giving $UV = 8$ and $UW = VW = \\sqrt{4^2 + 3^2} = 5$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>$$\\text{Perimeter of } \\triangle UVW = 8 + 5 + 5 = 18 \\quad \\text{[1A]}$$</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1A", desc: "(a) Writing $f(x) = ax^2 + b$." },
+          { code: "1M", desc: "(a) Substituting $f(4)=0$ and $f(8)=-9$." },
+          { code: "1A", desc: "(a) Correct $y$-intercept $3$." },
+          { code: "1M", desc: "(b) Finding $x$-intercepts $\\pm 4$." },
+          { code: "1M", desc: "(b) Finding side lengths $UW = VW = 5$ and $UV = 8$." },
+          { code: "1A", desc: "(b) Correct perimeter $18$." }
+        ],
+        shortAnswer: "(a) $3$ &nbsp;&nbsp; (b) $18$"
+      },
+      {
+        id: 12,
+        section: "A(2)",
+        marks: 7,
+        topic: "Equations of Straight Lines & Area of Quadrilateral",
+        promptHtml: `
+          <p>The straight line $L$ passes through the point $(-10, 11)$. The slope of $L$ is $-2$.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>Find the equation of $L$.</li>
+            <li>
+              The coordinates of the points $H$ and $K$ are $(2, 5)$ and $(-4, -7)$ respectively. Let $P$ be a point lying on $L$ such that $P$ is equidistant from $H$ and $K$.
+              <ol class="list-[lower-roman] list-inside ml-4 space-y-1">
+                <li>Find the coordinates of $P$.</li>
+                <li>Let $Q$ be a point such that $HPKQ$ is a quadrilateral, where $HP = HQ = KQ$. Find the area of the quadrilateral $HPKQ$.</li>
+              </ol>
+            </li>
+          </ol>
+        `,
+        hints: [
+          "In (a), $y - 11 = -2(x + 10) \\implies 2x + y + 9 = 0$. In (b)(i), intersect $L$ with the perpendicular bisector of $HK$ ($x + 2y + 3 = 0$).",
+          "In (b)(ii), since $PH = PK$ and $HP = HQ = KQ$, $HPKQ$ is a rhombus with diagonals $HK = \\sqrt{180}$ and $PQ = 2PM = 2\\sqrt{20}$."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Equation of $L$:",
+            placeholder: "e.g. 2x + y + 9 = 0",
+            accept: ["2x+y+9=0", "y=-2x-9", "2x+y=-9"]
+          },
+          {
+            key: "bi",
+            label: "(b)(i) Coordinates of $P$:",
+            placeholder: "e.g. (-5, 1)",
+            accept: ["(-5,1)"]
+          },
+          {
+            key: "bii",
+            label: "(b)(ii) Area of $HPKQ$:",
+            placeholder: "e.g. 60",
+            accept: ["60"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> $y - 11 = -2(x + 10) \\implies 2x + y + 9 = 0$. <span class="font-bold text-blue-700">[1M + 1A]</span></p>
+            <p><strong>(b)(i)</strong> Mid-point of $HK$ is $M(-1, -1)$ and slope of $HK$ is $\\frac{5 - (-7)}{2 - (-4)} = 2$.</p>
+            <p>Perpendicular bisector of $HK$: $y + 1 = -\\frac{1}{2}(x + 1) \\implies x + 2y + 3 = 0$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>Solving $\\begin{cases} 2x + y + 9 = 0 \\\\ x + 2y + 3 = 0 \\end{cases}$ yields $P(-5, 1)$. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p><strong>(b)(ii)</strong> Since $PH = PK$ and $HP = HQ = KQ$, all four sides of $HPKQ$ are equal, so $HPKQ$ is a rhombus whose diagonals $HK$ and $PQ$ bisect each other perpendicularly at $M(-1, -1)$.</p>
+            <p>$$HK = \\sqrt{6^2 + 12^2} = \\sqrt{180}, \\quad PM = \\sqrt{(-5 + 1)^2 + (1 + 1)^2} = \\sqrt{20} \\implies PQ = 2\\sqrt{20}$$</p>
+            <p>$$\\text{Area of } HPKQ = \\frac{1}{2} \\times HK \\times PQ = \\frac{1}{2} \\times \\sqrt{180} \\times 2\\sqrt{20} = 60 \\quad \\text{[1M + 1M + 1A]}$$</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "(a) Point-slope form $y - 11 = -2(x + 10)$." },
+          { code: "1A", desc: "(a) Equation $2x + y + 9 = 0$ (or $y = -2x - 9$)." },
+          { code: "1M", desc: "(b)(i) Finding equation of perpendicular bisector of $HK$ ($x + 2y + 3 = 0$)." },
+          { code: "1A", desc: "(b)(i) Coordinates $P(-5, 1)$." },
+          { code: "1M", desc: "(b)(ii) Recognizing $HPKQ$ is a rhombus (or congruent triangles $\\triangle HPK \\cong \\triangle HQK$)." },
+          { code: "1M", desc: "(b)(ii) Computing diagonals $HK = \\sqrt{180}$ and $PQ = 2\\sqrt{20}$." },
+          { code: "1A", desc: "(b)(ii) Correct area $60$." }
+        ],
+        shortAnswer: "(a) $2x + y + 9 = 0$ &nbsp;&nbsp; (b)(i) $(-5, 1)$ &nbsp;&nbsp; (b)(ii) $60$"
+      },
+      {
+        id: 13,
+        section: "A(2)",
+        marks: 8,
+        topic: "Mensuration (Similar Cylinders & Sphere)",
+        promptHtml: `
+          <p>A solid metal sphere of radius $10\\text{ cm}$ is melted and recast into three similar solid right circular cylinders $X$, $Y$ and $Z$. Let $r_1\\text{ cm}$, $r_2\\text{ cm}$ and $r_3\\text{ cm}$ be the base radii of $X$, $Y$ and $Z$ respectively. It is given that $r_1 : r_2 : r_3 = 2 : 3 : 5$.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>Express the volume of $Y$ in terms of $\\pi$.</li>
+            <li>
+              A craftsman finds that the height of $Y$ is $9\\text{ cm}$.
+              <ol class="list-[lower-roman] list-inside ml-4 space-y-1">
+                <li>Find $r_2$.</li>
+                <li>The craftsman claims that the total surface area of $Z$ is greater than the surface area of the sphere. Do you agree? Explain your answer.</li>
+              </ol>
+            </li>
+          </ol>
+        `,
+        hints: [
+          "Volume ratio $V_X : V_Y : V_Z = 2^3 : 3^3 : 5^3 = 8 : 27 : 125$. Multiply the sphere's volume $\\frac{4000\\pi}{3}$ by $\\frac{27}{160}$.",
+          "In (b)(ii), Total Surface Area of $Y$ is $2\\pi(5)^2 + 2\\pi(5)(9) = 140\\pi$. Multiply by $\\left(\\frac{5}{3}\\right)^2$ and compare with $4\\pi(10)^2 = 400\\pi$."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Volume of $Y$ (in terms of $\\pi$):",
+            placeholder: "e.g. 225π",
+            accept: ["225π", "225pi", "225πcm³"]
+          },
+          {
+            key: "bi",
+            label: "(b)(i) Value of $r_2 =$",
+            placeholder: "e.g. 5",
+            accept: ["5", "5cm"]
+          },
+          {
+            key: "bii",
+            label: "(b)(ii) Do you agree? (Yes / No):",
+            placeholder: "e.g. No",
+            accept: ["no", "disagree", "not agree"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> $V_X : V_Y : V_Z = 2^3 : 3^3 : 5^3 = 8 : 27 : 125$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>$$\\text{Volume of } Y = \\frac{4}{3}\\pi(10)^3 \\times \\frac{27}{8 + 27 + 125} = \\frac{4000\\pi}{3} \\times \\frac{27}{160} = 225\\pi\\text{ cm}^3 \\quad \\text{[1M + 1A]}$$</p>
+            <p><strong>(b)(i)</strong> $\\pi r_2^2 (9) = 225\\pi \\implies r_2^2 = 25 \\implies r_2 = 5$. <span class="font-bold text-blue-700">[1M + 1A]</span></p>
+            <p><strong>(b)(ii)</strong> Total surface area of $Y = 2\\pi(5)^2 + 2\\pi(5)(9) = 140\\pi\\text{ cm}^2$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>Total surface area of $Z = 140\\pi \\times \\left(\\frac{5}{3}\\right)^2 = \\frac{3500\\pi}{9} \\approx 388.9\\pi\\text{ cm}^2$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>Since $\\frac{3500\\pi}{9} < 4\\pi(10)^2 = 400\\pi$, the claim is disagreed (No). <span class="font-bold text-blue-700">[1A]</span></p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "(a) Volume ratio $2^3 : 3^3 : 5^3 = 8 : 27 : 125$." },
+          { code: "1M", desc: "(a) Volume of sphere $\\frac{4}{3}\\pi(10)^3$." },
+          { code: "1A", desc: "(a) Volume of $Y = 225\\pi\\text{ cm}^3$." },
+          { code: "1M", desc: "(b)(i) Equation $\\pi r_2^2 (9) = 225\\pi$." },
+          { code: "1A", desc: "(b)(i) $r_2 = 5$." },
+          { code: "1M", desc: "(b)(ii) Total surface area of $Y = 140\\pi\\text{ cm}^2$." },
+          { code: "1M", desc: "(b)(ii) Using area ratio $(5/3)^2$ to find TSA of $Z = \\frac{3500\\pi}{9}\\text{ cm}^2$." },
+          { code: "1A", desc: "(b)(ii) Comparing $\\frac{3500\\pi}{9} < 400\\pi$ and concluding Disagree / No." }
+        ],
+        shortAnswer: "(a) $225\\pi\\text{ cm}^3$ &nbsp;&nbsp; (b)(i) $r_2 = 5$ &nbsp;&nbsp; (b)(ii) Disagree ($\\frac{3500\\pi}{9} < 400\\pi$)"
+      },
+      {
+        id: 14,
+        section: "A(2)",
+        marks: 8,
+        topic: "Division Algorithm, Factor Theorem & Discriminant",
+        promptHtml: `
+          <p>When the polynomial $g(x)$ is divided by $x^2 + 2x + a$, the quotient and the remainder are $x + 13$ and $b(x - 3)$ respectively, where $a$ and $b$ are constants. It is given that $g(x)$ is divisible by $x - 3$.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>Find $a$.</li>
+            <li>Is there only one possible value of $b$ such that at least two roots of the equation $g(x) = 0$ are equal? Explain your answer.</li>
+          </ol>
+        `,
+        hints: [
+          "Write $g(x) = (x^2 + 2x + a)(x + 13) + b(x - 3)$. Use $g(3) = 0$ to find $a = -15$.",
+          "Factorize $g(x) = (x - 3)(x^2 + 18x + 65 + b)$. Check BOTH $\\Delta = 0$ ($b = 16$) AND $x = 3$ being a root of the quadratic ($b = -128$)."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Value of $a =$",
+            placeholder: "e.g. -15",
+            accept: ["-15"]
+          },
+          {
+            key: "b",
+            label: "(b) Only one possible value of $b$? (Yes / No):",
+            placeholder: "e.g. No",
+            accept: ["no"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> $g(x) = (x^2 + 2x + a)(x + 13) + b(x - 3)$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>Since $g(3) = 0$, $16(15 + a) = 0 \\implies a = -15$. <span class="font-bold text-blue-700">[1M + 1A]</span></p>
+            <p><strong>(b)</strong> $g(x) = (x - 3)(x + 5)(x + 13) + b(x - 3) = (x - 3)(x^2 + 18x + 65 + b)$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <ul class="list-disc list-inside ml-3 space-y-1">
+              <li><strong>Case 1:</strong> $x^2 + 18x + 65 + b = 0$ has equal roots ($\\Delta = 0$): $18^2 - 4(65 + b) = 0 \\implies b = 16$. <span class="font-bold text-blue-700">[1M + 1A]</span></li>
+              <li><strong>Case 2:</strong> $x = 3$ is also a root of $x^2 + 18x + 65 + b = 0$: $9 + 54 + 65 + b = 0 \\implies b = -128$. <span class="font-bold text-blue-700">[1M]</span></li>
+            </ul>
+            <p>Since $b = 16$ or $b = -128$, there is <strong>not</strong> only one possible value of $b$ (No). <span class="font-bold text-blue-700">[1A]</span></p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "(a) Writing $g(x) = (x^2 + 2x + a)(x + 13) + b(x - 3)$." },
+          { code: "1M", desc: "(a) Using $g(3) = 0$." },
+          { code: "1A", desc: "(a) $a = -15$." },
+          { code: "1M", desc: "(b) Factorizing $g(x) = (x - 3)(x^2 + 18x + 65 + b)$." },
+          { code: "1M", desc: "(b) Setting $\\Delta = 0$ for the quadratic factor." },
+          { code: "1A", desc: "(b) Obtaining $b = 16$." },
+          { code: "1M", desc: "(b) Checking Case 2 where $x = 3$ is a repeated root ($b = -128$)." },
+          { code: "1A", desc: "(b) Concluding No (two possible values: $16$ and $-128$)." }
+        ],
+        shortAnswer: "(a) $a = -15$ &nbsp;&nbsp; (b) No ($b = 16$ or $b = -128$)"
+      },
+      {
+        id: 15,
+        section: "B",
+        marks: 4,
+        topic: "Combinatorics & Probability",
+        promptHtml: `
+          <p>A bag contains $3$ red balls, $3$ white balls and $5$ black balls. If $4$ balls are randomly drawn from the bag at the same time, find</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>the probability that exactly $2$ red balls are drawn;</li>
+            <li>the probability that exactly $2$ red balls or exactly $2$ white balls are drawn.</li>
+          </ol>
+        `,
+        hints: [
+          "In (a), compute $\\frac{C^3_2 \\times C^8_2}{C^{11}_4} = \\frac{3 \\times 28}{330} = \\frac{14}{55}$.",
+          "In (b), use $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, subtracting $\\frac{C^3_2 \\times C^3_2}{C^{11}_4} = \\frac{3}{110}$."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) $P(\\text{exactly 2 red}) =$",
+            placeholder: "e.g. 14/55",
+            accept: ["14/55", "84/330"]
+          },
+          {
+            key: "b",
+            label: "(b) $P(\\text{exactly 2 red or 2 white}) =$",
+            placeholder: "e.g. 53/110",
+            accept: ["53/110", "159/330"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> $P(\\text{exactly 2 red}) = \\frac{C^3_2 \\times C^8_2}{C^{11}_4} = \\frac{3 \\times 28}{330} = \\frac{14}{55}$. <span class="font-bold text-blue-700">[1M + 1A]</span></p>
+            <p><strong>(b)</strong> $P(2\\text{ red and } 2\\text{ white}) = \\frac{C^3_2 \\times C^3_2}{C^{11}_4} = \\frac{9}{330} = \\frac{3}{110}$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>$$P(\\text{exactly 2 red or 2 white}) = \\frac{14}{55} + \\frac{14}{55} - \\frac{3}{110} = \\frac{53}{110} \\quad \\text{[1A]}$$</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "(a) Expression $\\frac{C^3_2 \\times C^8_2}{C^{11}_4}$." },
+          { code: "1A", desc: "(a) Correct probability $\\frac{14}{55}$." },
+          { code: "1M", desc: "(b) Subtracting overlap $\\frac{C^3_2 \\times C^3_2}{C^{11}_4}$ (or summing disjoint cases)." },
+          { code: "1A", desc: "(b) Correct probability $\\frac{53}{110}$." }
+        ],
+        shortAnswer: "(a) $\\frac{14}{55}$ &nbsp;&nbsp; (b) $\\frac{53}{110}$"
+      },
+      {
+        id: 16,
+        section: "B",
+        marks: 6,
+        topic: "Equations of Circles & Tangents",
+        promptHtml: `
+          <p>It is given that $P$, $Q$ and $R$ are three points in a rectangular coordinate plane. The coordinates of $P$ and $Q$ are $(7, 8)$ and $(-13, 20)$ respectively. The equation of the perpendicular bisector of $PR$ is $3x + 5y - 27 = 0$. Let $C$ be the circle which passes through $P$, $Q$ and $R$.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>Find the equation of $C$.</li>
+            <li>The tangent to $C$ at $P$ and the tangent to $C$ at $R$ intersect at the point $H$. Is $\\triangle HPR$ a right-angled triangle? Explain your answer.</li>
+          </ol>
+        `,
+        hints: [
+          "In (a), intersect $3x + 5y - 27 = 0$ with the perpendicular bisector of $PQ$ ($5x - 3y + 57 = 0$) to find centre $G(-6, 9)$ and $r^2 = GP^2 = 170$.",
+          "In (b), since $HP = HR$, $\\triangle HPR$ is right-angled iff $\\angle PHR = 90^\\circ$ (i.e. $\\angle PGM = 45^\\circ$). Check $\\tan \\angle PGM = \\frac{1}{2} \\ne 1$."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Equation of circle $C$:",
+            placeholder: "e.g. (x+6)² + (y-9)² = 170",
+            accept: ["(x+6)^2+(y-9)^2=170", "(x+6)²+(y-9)²=170", "x^2+y^2+12x-18y-53=0", "x²+y²+12x-18y-53=0"]
+          },
+          {
+            key: "b",
+            label: "(b) Is $\\triangle HPR$ right-angled? (Yes / No):",
+            placeholder: "e.g. No",
+            accept: ["no"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> Perpendicular bisector of $PQ$ (mid-point $(-3, 14)$, slope $\\frac{5}{3}$): $5x - 3y + 57 = 0$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>Solving with $3x + 5y - 27 = 0$ gives centre $G(-6, 9)$ <span class="font-bold text-blue-700">[1A]</span> and $r^2 = GP^2 = 13^2 + (-1)^2 = 170$.</p>
+            <p>Equation of $C$: $(x + 6)^2 + (y - 9)^2 = 170$ (or $x^2 + y^2 + 12x - 18y - 53 = 0$). <span class="font-bold text-blue-700">[1A]</span></p>
+            <p><strong>(b)</strong> Since $HP = HR$, $\\angle HPR = \\angle HRP < 90^\\circ$, so $\\triangle HPR$ can only be right-angled if $\\angle PHR = 90^\\circ$ (which requires $\\angle PGM = 45^\\circ$). <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>Slope of $GP = -\\frac{1}{13}$ and slope of perpendicular bisector of $PR$ is $-\\frac{3}{5}$:</p>
+            <p>$$\\tan \\angle PGM = \\left|\\frac{-\\frac{1}{13} - (-\\frac{3}{5})}{1 + (-\\frac{1}{13})(-\\frac{3}{5})}\\right| = \\frac{1}{2} \\ne 1 \\quad \\text{[1M]}$$</p>
+            <p>Hence $\\angle PHR \\ne 90^\\circ$, so $\\triangle HPR$ is <strong>not</strong> a right-angled triangle (No). <span class="font-bold text-blue-700">[1A]</span></p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "(a) Finding perpendicular bisector of $PQ$ ($5x - 3y + 57 = 0$)." },
+          { code: "1A", desc: "(a) Finding centre $G(-6, 9)$." },
+          { code: "1A", desc: "(a) Equation of circle $(x+6)^2 + (y-9)^2 = 170$." },
+          { code: "1M", desc: "(b) Explaining $HP = HR$ so only $\\angle PHR$ could be $90^\\circ$." },
+          { code: "1M", desc: "(b) Testing angle between $GP$ and perpendicular bisector of $PR$ ($\\tan \\angle PGM = \\frac{1}{2} \\ne 1$)." },
+          { code: "1A", desc: "(b) Concluding No." }
+        ],
+        shortAnswer: "(a) $(x+6)^2 + (y-9)^2 = 170$ &nbsp;&nbsp; (b) No"
+      },
+      {
+        id: 17,
+        section: "B",
+        marks: 6,
+        topic: "3D Trigonometry (Pyramid & Inclined Plane)",
+        svgKey: "q17",
+        promptHtml: `
+          <p>In Figure 2, the base of the pyramid $VABCD$ is the quadrilateral $ABCD$. The face $VAB$ of the pyramid lies on the horizontal ground. It is given that $AB = 90\\text{ cm}$, $AD = 70\\text{ cm}$, $CD = 100\\text{ cm}$, $\\angle ADC = 55^\\circ$ and $\\angle BCD = 130^\\circ$.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>
+              Find
+              <ol class="list-[lower-roman] list-inside ml-4 space-y-1">
+                <li>the distance between $A$ and $C$,</li>
+                <li>$\\angle BAD$.</li>
+              </ol>
+            </li>
+            <li>It is given that $VD = 80\\text{ cm}$. A student finds that the angle between the plane $ABCD$ and the horizontal ground is $65^\\circ$. The student claims that the angle between $VD$ and the horizontal ground is less than $50^\\circ$. Is the claim correct? Explain your answer.</li>
+          </ol>
+        `,
+        hints: [
+          "In (a)(i), apply the Cosine Law to $\\triangle ACD$: $AC = \\sqrt{70^2 + 100^2 - 2(70)(100)\\cos 55^\\circ} \\approx 82.9\\text{ cm}$. In (a)(ii), use the Sine Law in $\\triangle ACD$ and $\\triangle ABC$.",
+          "In (b), height of $D$ above ground is $DQ = (AD \\sin \\angle BAD) \\sin 65^\\circ \\approx 60.26\\text{ cm}$, so $\\sin \\theta = \\frac{DQ}{80} \\implies \\theta \\approx 48.9^\\circ < 50^\\circ$."
+        ],
+        subInputs: [
+          {
+            key: "ai",
+            label: "(a)(i) Distance $AC$ (in cm, 3 sig. fig.):",
+            placeholder: "e.g. 82.9",
+            accept: ["82.9", "82.9cm"]
+          },
+          {
+            key: "aii",
+            label: "(a)(ii) $\\angle BAD$ (3 sig. fig.):",
+            placeholder: "e.g. 108° or 108",
+            accept: ["108", "108°", "108.2", "108.2°"]
+          },
+          {
+            key: "b",
+            label: "(b) Is the claim correct? (Yes / No):",
+            placeholder: "e.g. Yes",
+            accept: ["yes", "correct"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)(i)</strong> $AC = \\sqrt{70^2 + 100^2 - 2(70)(100)\\cos 55^\\circ} \\approx 82.8851 \\approx 82.9\\text{ cm}$. <span class="font-bold text-blue-700">[1M + 1A]</span></p>
+            <p><strong>(a)(ii)</strong> By the Sine Law in $\\triangle ACD$: $\\frac{\\sin \\angle ACD}{70} = \\frac{\\sin 55^\\circ}{82.8851} \\implies \\angle ACD \\approx 43.7755^\\circ$ and $\\angle DAC \\approx 81.2245^\\circ$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>In $\\triangle ABC$, $\\angle ACB = 130^\\circ - 43.7755^\\circ = 86.2245^\\circ$, and by the Sine Law $\\angle ABC \\approx 66.7712^\\circ$, giving $\\angle BAC \\approx 27.0043^\\circ$.</p>
+            <p>$$\\angle BAD = 81.2245^\\circ + 27.0043^\\circ \\approx 108^\\circ \\quad \\text{[1A]}$$</p>
+            <p><strong>(b)</strong> Height of $D$ above horizontal ground: $DQ = 70 \\sin 108.2288^\\circ \\sin 65^\\circ \\approx 60.256\\text{ cm}$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>$$\\sin \\theta = \\frac{60.256}{80} \\approx 0.7532 \\implies \\theta \\approx 48.9^\\circ < 50^\\circ \\quad \\text{[1A]}$$</p>
+            <p>Thus, the student's claim is <strong>correct</strong> (Yes).</p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "(a)(i) Cosine Law in $\\triangle ACD$." },
+          { code: "1A", desc: "(a)(i) $AC \\approx 82.9\\text{ cm}$." },
+          { code: "1M", desc: "(a)(ii) Sine Law to find angles in $\\triangle ACD$ and $\\triangle ABC$." },
+          { code: "1A", desc: "(a)(ii) $\\angle BAD \\approx 108^\\circ$." },
+          { code: "1M", desc: "(b) Finding height $DQ = AD \\sin \\angle BAD \\sin 65^\\circ$." },
+          { code: "1A", desc: "(b) Finding $\\theta \\approx 48.9^\\circ < 50^\\circ$ and concluding Yes / Correct." }
+        ],
+        shortAnswer: "(a)(i) $82.9\\text{ cm}$ &nbsp;&nbsp; (a)(ii) $108^\\circ$ &nbsp;&nbsp; (b) Yes ($48.9^\\circ < 50^\\circ$)"
+      },
+      {
+        id: 18,
+        section: "B",
+        marks: 7,
+        topic: "Geometric & Arithmetic Sequences, Logarithms",
+        promptHtml: `
+          <p>Let $G(n)$ be the $n\\text{th}$ term of a geometric sequence. It is given that $G(2) = 12$ and $G(5) = 768$.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>Find $G(1)$.</li>
+            <li>
+              Define $T(n) = \\log_2 G(n)$ for all positive integers $n$. Find
+              <ol class="list-[lower-roman] list-inside ml-4 space-y-1">
+                <li>$T(n + 1) - T(n)$,</li>
+                <li>the greatest value of $k$ such that $T(1) + T(2) + T(3) + \\cdots + T(k) < 10^6$.</li>
+              </ol>
+            </li>
+          </ol>
+        `,
+        hints: [
+          "In (a), $r^3 = \\frac{768}{12} = 64 \\implies r = 4$, so $G(1) = \\frac{12}{4} = 3$. In (b)(i), $T(n+1) - T(n) = \\log_2 r = 2$.",
+          "In (b)(ii), use the arithmetic sum $\\frac{k}{2}[2\\log_2 3 + 2(k - 1)] < 10^6$ to solve for the greatest integer $k = 999$."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Value of $G(1) =$",
+            placeholder: "e.g. 3",
+            accept: ["3"]
+          },
+          {
+            key: "bi",
+            label: "(b)(i) $T(n+1) - T(n) =$",
+            placeholder: "e.g. 2",
+            accept: ["2"]
+          },
+          {
+            key: "bii",
+            label: "(b)(ii) Greatest integer $k =$",
+            placeholder: "e.g. 999",
+            accept: ["999"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> $r^3 = \\frac{768}{12} = 64 \\implies r = 4$ <span class="font-bold text-blue-700">[1M]</span>, so $G(1) = \\frac{12}{4} = 3$ <span class="font-bold text-blue-700">[1A]</span>.</p>
+            <p><strong>(b)(i)</strong> $T(n + 1) - T(n) = \\log_2 \\frac{G(n + 1)}{G(n)} = \\log_2 4 = 2$. <span class="font-bold text-blue-700">[1M + 1A]</span></p>
+            <p><strong>(b)(ii)</strong> $T(n)$ is an arithmetic sequence with $T(1) = \\log_2 3$ and $d = 2$:</p>
+            <p>$$\\frac{k}{2}[2\\log_2 3 + 2(k - 1)] < 10^6 \\implies k^2 + (\\log_2 3 - 1)k - 10^6 < 0 \\quad \\text{[1M + 1M]}$$</p>
+            <p>Solving gives $k < 999.71$, so the greatest integer value of $k$ is $999$. <span class="font-bold text-blue-700">[1A]</span></p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "(a) Finding common ratio $r = 4$." },
+          { code: "1A", desc: "(a) $G(1) = 3$." },
+          { code: "1M", desc: "(b)(i) Using logarithm quotient property $\\log_2 \\frac{G(n+1)}{G(n)}$." },
+          { code: "1A", desc: "(b)(i) $T(n+1) - T(n) = 2$." },
+          { code: "1M", desc: "(b)(ii) Sum of arithmetic sequence $S_k = \\frac{k}{2}[2\\log_2 3 + 2(k-1)]$." },
+          { code: "1M", desc: "(b)(ii) Quadratic inequality $k^2 + (\\log_2 3 - 1)k - 10^6 < 0$." },
+          { code: "1A", desc: "(b)(ii) Greatest integer $k = 999$." }
+        ],
+        shortAnswer: "(a) $3$ &nbsp;&nbsp; (b)(i) $2$ &nbsp;&nbsp; (b)(ii) $999$"
+      },
+      {
+        id: 19,
+        section: "B",
+        marks: 12,
+        topic: "Completing the Square, Transformations, Four Centres of Triangle",
+        promptHtml: `
+          <p>Let $h(x) = -x^2 + 30kx + 4x - 225k^2 - 40k + 3$, where $k$ is a positive constant. On the same rectangular coordinate system, denote the vertex of the graph of $y = h(x)$ and the vertex of the graph of $y = 14 - h(4 - x)$ by $A$ and $B$ respectively.</p>
+          <ol class="list-[lower-alpha] list-inside mt-2 space-y-1">
+            <li>Using the method of completing the square, express, in terms of $k$, the coordinates of $A$.</li>
+            <li>Write down, in terms of $k$, the coordinates of $B$.</li>
+            <li>
+              The coordinates of the point $C$ are $(2 + 48k, 7 - 36k)$. Let $I$ and $J$ be the in-centre and the circumcentre of $\\triangle ABC$ respectively.
+              <ol class="list-[lower-roman] list-inside ml-4 space-y-1">
+                <li>Let $M$ be the mid-point of $AB$. Describe the geometric relationship between $CM$ and $AB$. Explain your answer.</li>
+                <li>Express, in terms of $k$, the distance between $I$ and $J$.</li>
+                <li>The coordinates of the point $D$ are $(6 - 22k, 6 - 15k)$. Is it possible that $BDIJ$ is a parallelogram? Explain your answer.</li>
+              </ol>
+            </li>
+          </ol>
+        `,
+        hints: [
+          "Complete the square: $h(x) = -(x - 15k - 2)^2 + 20k + 7$, so $A(15k + 2, 20k + 7)$ and $B(2 - 15k, 7 - 20k)$.",
+          "In (c), $M = (2, 7)$, $m_{AB} \\times m_{CM} = \\frac{4}{3} \\times (-\\frac{3}{4}) = -1$, so $CM$ is the perpendicular bisector of $AB$, $IJ = \\frac{65}{8}k$, and $BDIJ$ is a parallelogram when $k = 8$."
+        ],
+        subInputs: [
+          {
+            key: "a",
+            label: "(a) Coordinates of $A$:",
+            placeholder: "e.g. (15k+2, 20k+7)",
+            accept: ["(15k+2,20k+7)", "(2+15k,7+20k)"]
+          },
+          {
+            key: "b",
+            label: "(b) Coordinates of $B$:",
+            placeholder: "e.g. (2-15k, 7-20k)",
+            accept: ["(2-15k,7-20k)", "(-15k+2,-20k+7)"]
+          },
+          {
+            key: "cii",
+            label: "(c)(ii) Distance $IJ$ (in terms of $k$):",
+            placeholder: "e.g. 65k/8",
+            accept: ["65k/8", "(65/8)k", "8.125k", "195k/24"]
+          },
+          {
+            key: "ciii",
+            label: "(c)(iii) Is $BDIJ$ a parallelogram? (Yes / No):",
+            placeholder: "e.g. Yes",
+            accept: ["yes", "possible", "k=8"]
+          }
+        ],
+        solutionHtml: `
+          <div class="space-y-2 text-sm sm:text-base">
+            <p><strong>(a)</strong> $h(x) = -[x^2 - 2(15k + 2)x + (15k + 2)^2] + (15k + 2)^2 - 225k^2 - 40k + 3 = -(x - 15k - 2)^2 + 20k + 7$. <span class="font-bold text-blue-700">[1M]</span></p>
+            <p>Thus $A = (15k + 2, 20k + 7)$. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p><strong>(b)</strong> Under $y = 14 - h(4 - x)$, $B = (4 - (15k + 2), 14 - (20k + 7)) = (2 - 15k, 7 - 20k)$. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p><strong>(c)(i)</strong> $M = (2, 7)$ <span class="font-bold text-blue-700">[1A]</span>. Since $m_{AB} \\times m_{CM} = \\frac{4}{3} \\times \\left(-\\frac{3}{4}\\right) = -1$ <span class="font-bold text-blue-700">[1M]</span>, $CM$ is the perpendicular bisector of $AB$. <span class="font-bold text-blue-700">[1A]</span></p>
+            <p><strong>(c)(ii)</strong> $AB = 50k$, $CM = 60k$, $AC = BC = 65k$ <span class="font-bold text-blue-700">[1M]</span>. In-radius $IM = \\frac{50k \\times 60k}{180k} = \\frac{50}{3}k$ and circumradius $R = \\frac{845}{24}k \\implies JM = \\frac{595}{24}k$ <span class="font-bold text-blue-700">[1M]</span>.</p>
+            <p>$$IJ = JM - IM = \\frac{595}{24}k - \\frac{50}{3}k = \\frac{65}{8}k \\quad \\text{[1A]}$$</p>
+            <p><strong>(c)(iii)</strong> Setting $m_{BD} = \\frac{5k - 1}{4 - 7k} = -\\frac{3}{4} \\implies k = 8$ <span class="font-bold text-blue-700">[1M]</span>. When $k = 8$, $\\overrightarrow{BD} = (-52, 39) = \\overrightarrow{JI}$ and $B, D, I, J$ are non-collinear <span class="font-bold text-blue-700">[1M]</span>, so $BDIJ$ is a parallelogram (Yes). <span class="font-bold text-blue-700">[1A]</span></p>
+          </div>
+        `,
+        markingScheme: [
+          { code: "1M", desc: "(a) Completing the square $-(x - 15k - 2)^2 + 20k + 7$." },
+          { code: "1A", desc: "(a) Coordinates $A(15k + 2, 20k + 7)$." },
+          { code: "1A", desc: "(b) Coordinates $B(2 - 15k, 7 - 20k)$." },
+          { code: "1A", desc: "(c)(i) Finding mid-point $M(2, 7)$." },
+          { code: "1M", desc: "(c)(i) Proving $m_{AB} \\times m_{CM} = \\frac{4}{3} \\times (-\\frac{3}{4}) = -1$." },
+          { code: "1A", desc: "(c)(i) Concluding $CM$ is the perpendicular bisector of $AB$." },
+          { code: "1M", desc: "(c)(ii) Finding side lengths $AB = 50k$, $CM = 60k$, $AC = BC = 65k$." },
+          { code: "1M", desc: "(c)(ii) Computing $IM = \\frac{50}{3}k$ and $JM = \\frac{595}{24}k$." },
+          { code: "1A", desc: "(c)(ii) Distance $IJ = \\frac{65}{8}k$." },
+          { code: "1M", desc: "(c)(iii) Setting $BD // IJ$ ($m_{BD} = -\\frac{3}{4}$) to obtain $k = 8$." },
+          { code: "1M", desc: "(c)(iii) Verifying $\\overrightarrow{BD} = \\overrightarrow{JI}$ and non-collinearity of $B, D, I, J$." },
+          { code: "1A", desc: "(c)(iii) Concluding Yes (it is possible when $k = 8$)." }
+        ],
+        shortAnswer: "(a) $(15k+2, 20k+7)$ &nbsp;&nbsp; (b) $(2-15k, 7-20k)$ &nbsp;&nbsp; (c)(i) Perpendicular bisector &nbsp;&nbsp; (c)(ii) $\\frac{65}{8}k$ &nbsp;&nbsp; (c)(iii) Yes ($k = 8$)"
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "dse_2026_math_cp1_state_v2";
+    let appState = {
+      inputs: {},
+      hintsUnlocked: {},
+      solutionsOpen: {},
+      checkedStatus: {},
+      geoProof: { s1: "", s2: "", s3: "", s4: "" }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          appState = { ...appState, ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        console.warn("Unable to read localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Unable to save localStorage:", e);
+      }
+      updateScoreHeader();
+    }
+
+    function resetAllProgress() {
+      const toast = document.getElementById("toast-banner");
+      toast.innerHTML = `
+        <span>Clear all saved answers and notes? </span>
+        <button type="button" onclick="confirmReset()" class="ml-2 underline font-bold text-rose-300 hover:text-white">Yes, Reset</button>
+        <button type="button" onclick="hideToast()" class="ml-2 underline text-slate-300 hover:text-white">Cancel</button>
+      `;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+    }
+
+    function confirmReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        inputs: {},
+        hintsUnlocked: {},
+        solutionsOpen: {},
+        checkedStatus: {},
+        geoProof: { s1: "", s2: "", s3: "", s4: "" }
+      };
+      renderAllQuestions();
+      renderNavPills();
+      renderKaTeX();
+      updateScoreHeader();
+      showToast("All progress reset.");
+    }
+
+    function hideToast() {
+      const toast = document.getElementById("toast-banner");
+      toast.classList.add("opacity-0", "pointer-events-none");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-banner");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(hideToast, 2600);
+    }
+
+    // =========================================================================
+    // 4. HKDSE MATHEMATICAL SYMBOL PALETTE & CURSOR INSERTION
+    // =========================================================================
+    const SYMBOL_CATEGORIES = {
+      geo: [
+        { label: "∠", insert: "∠", title: "Angle" },
+        { label: "°", insert: "°", title: "Degree" },
+        { label: "△", insert: "△", title: "Triangle" },
+        { label: "≅", insert: "≅", title: "Congruent to" },
+        { label: "∼", insert: "∼", title: "Similar to" },
+        { label: "⊥", insert: "⊥", title: "Perpendicular" },
+        { label: "//", insert: "//", title: "Parallel" },
+        { label: "π", insert: "π", title: "Pi" },
+        { label: "θ", insert: "θ", title: "Theta" },
+        { label: "α", insert: "α", title: "Alpha" }
+      ],
+      alg: [
+        { label: "≡", insert: "≡", title: "Identical to" },
+        { label: "≠", insert: "≠", title: "Not equal" },
+        { label: "≈", insert: "≈", title: "Approximately equal" },
+        { label: "≤", insert: "≤", title: "Less than or equal to" },
+        { label: "≥", insert: "≥", title: "Greater than or equal to" },
+        { label: "±", insert: "±", title: "Plus or minus" },
+        { label: "√", insert: "√", title: "Square root" },
+        { label: "×", insert: "×", title: "Multiply" },
+        { label: "÷", insert: "÷", title: "Divide" },
+        { label: "∞", insert: "∞", title: "Infinity" }
+      ],
+      log: [
+        { label: "∴", insert: "∴ ", title: "Therefore" },
+        { label: "∵", insert: "∵ ", title: "Since / Because" },
+        { label: "⇒", insert: " ⇒ ", title: "Implies" },
+        { label: "⇔", insert: " ⇔ ", title: "If and only if" },
+        { label: "∈", insert: "∈", title: "Element of" },
+        { label: "∉", insert: "∉", title: "Not an element of" },
+        { label: "∪", insert: "∪", title: "Union" },
+        { label: "∩", insert: "∩", title: "Intersection" },
+        { label: "∅", insert: "∅", title: "Empty set" },
+        { label: "∀", insert: "∀", title: "For all" }
+      ],
+      pow: [
+        { label: "²", insert: "²", title: "Squared" },
+        { label: "³", insert: "³", title: "Cubed" },
+        { label: "⁴", insert: "⁴", title: "Power 4" },
+        { label: "⁵", insert: "⁵", title: "Power 5" },
+        { label: "⁻", insert: "⁻", title: "Negative exponent" },
+        { label: "ⁿ", insert: "ⁿ", title: "Power n" },
+        { label: "₁", insert: "₁", title: "Subscript 1" },
+        { label: "₂", insert: "₂", title: "Subscript 2" },
+        { label: "₃", insert: "₃", title: "Subscript 3" },
+        { label: "aⁿ", insert: "^()", title: "Exponent template ^()" }
+      ]
+    };
+
+    const QUICK_TOOLBAR_SYMBOLS = [
+      "∠", "°", "△", "≅", "∼", "≡", "≠", "≈", "≤", "≥", "±", "√", "π", "∴", "∵", "²", "³", "⁻", "ⁿ", "aⁿ"
+    ];
+
+    let activeInputElement = null;
+    let currentKeypadTab = "geo";
+
+    document.addEventListener("focusin", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+        activeInputElement = e.target;
+        const badge = document.getElementById("active-field-badge");
+        if (badge) {
+          badge.textContent = e.target.getAttribute("data-field-name") || "輸入框已鎖定";
+        }
+      }
+    });
+
+    function insertSymbol(symbolText, targetId = null) {
+      const textToInsert = symbolText === "aⁿ" ? "^()" : symbolText;
+      let el = targetId ? document.getElementById(targetId) : activeInputElement;
+
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) {
+        el.focus();
+        const start = el.selectionStart ?? el.value.length;
+        const end = el.selectionEnd ?? el.value.length;
+        const before = el.value.substring(0, start);
+        const after = el.value.substring(end);
+        el.value = before + textToInsert + after;
+        const newCursorPos = symbolText === "aⁿ" ? start + 2 : start + textToInsert.length;
+        el.setSelectionRange(newCursorPos, newCursorPos);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = textToInsert;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast(`Copied "${textToInsert}" to clipboard! Click any input box to paste.`);
+        } catch (err) {
+          showToast(`Symbol: ${textToInsert}`);
+        }
+        document.body.removeChild(temp);
+      }
+    }
+
+    function toggleFloatingKeypad() {
+      const keypad = document.getElementById("floating-keypad");
+      keypad.classList.toggle("hidden");
+      if (!keypad.classList.contains("hidden")) {
+        switchKeypadTab(currentKeypadTab);
+      }
+    }
+
+    function switchKeypadTab(tab) {
+      currentKeypadTab = tab;
+      ["geo", "alg", "log", "pow"].forEach((t) => {
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className =
+          t === tab
+            ? "py-2 bg-white border-b-2 border-indigo-600 text-indigo-700 font-bold"
+            : "py-2 hover:bg-white/60 text-indigo-900 font-semibold";
+      });
+
+      const grid = document.getElementById("keypad-grid");
+      grid.innerHTML = SYMBOL_CATEGORIES[tab]
+        .map(
+          (item) => `
+          <button
+            type="button"
+            onmousedown="event.preventDefault()"
+            onclick="insertSymbol('${item.insert}')"
+            title="${item.title}"
+            class="py-2 px-1 bg-slate-50 hover:bg-indigo-100 active:bg-indigo-200 border border-slate-200 rounded-lg text-sm font-bold text-slate-800 transition"
+          >
+            ${item.label}
+          </button>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // 5. ANSWER CHECKING & INTERACTIVE REASON SELECTOR
+    // =========================================================================
+    function normalizeAnswer(str) {
+      if (!str) return "";
+      return str
+        .toString()
+        .toLowerCase()
+        .replace(/\s+/g, "")
+        .replace(/²/g, "^2")
+        .replace(/³/g, "^3")
+        .replace(/⁴/g, "^4")
+        .replace(/⁵/g, "^5")
+        .replace(/≤/g, "<=")
+        .replace(/≥/g, ">=")
+        .replace(/π/g, "pi")
+        .replace(/√/g, "sqrt")
+        .replace(/°/g, "");
+    }
+
+    function checkQuestionAnswers(qId) {
+      const q = QUESTIONS_DATA.find((item) => item.id === qId);
+      if (!q) return;
+
+      let totalParts = q.subInputs.length + (q.hasGeoProofSelectors ? 4 : 0);
+      let correctParts = 0;
+
+      q.subInputs.forEach((sub) => {
+        const inputEl = document.getElementById(`input_q${qId}_${sub.key}`);
+        const badgeEl = document.getElementById(`badge_q${qId}_${sub.key}`);
+        const userNorm = normalizeAnswer(inputEl.value);
+        const isMatch = sub.accept.some((acc) => normalizeAnswer(acc) === userNorm);
+
+        if (isMatch && userNorm !== "") {
+          correctParts++;
+          inputEl.classList.remove("border-slate-300", "border-rose-400", "bg-rose-50");
+          inputEl.classList.add("border-emerald-500", "bg-emerald-50/40");
+          badgeEl.innerHTML = `<span class="text-emerald-700 font-bold text-xs">✓ Correct</span>`;
+        } else {
+          inputEl.classList.remove("border-slate-300", "border-emerald-500", "bg-emerald-50/40");
+          inputEl.classList.add("border-rose-400", "bg-rose-50/40");
+          badgeEl.innerHTML = `<span class="text-rose-600 font-semibold text-xs">✗ Try again or check Hints / Solution</span>`;
+        }
+      });
+
+      if (q.hasGeoProofSelectors) {
+        const expectedReasons = {
+          s1: "corr. ∠s, BD // EF",
+          s2: "given",
+          s3: "SAS",
+          s4: "corr. sides, ≅ △s"
+        };
+        Object.keys(expectedReasons).forEach((stepKey) => {
+          const sel = document.getElementById(`geo_q8_${stepKey}`);
+          if (sel.value === expectedReasons[stepKey]) {
+            correctParts++;
+            sel.classList.remove("border-slate-300", "border-rose-400");
+            sel.classList.add("border-emerald-500", "bg-emerald-50");
+          } else {
+            sel.classList.remove("border-slate-300", "border-emerald-500");
+            sel.classList.add("border-rose-400", "bg-rose-50");
+          }
+        });
+      }
+
+      if (correctParts === totalParts) {
+        appState.checkedStatus[qId] = "correct";
+        showToast(`Question ${qId}: Full marks! (${q.marks}/${q.marks} marks)`);
+      } else if (correctParts > 0) {
+        appState.checkedStatus[qId] = "partial";
+        showToast(`Question ${qId}: ${correctParts}/${totalParts} parts correct.`);
+      } else {
+        appState.checkedStatus[qId] = "incorrect";
+        showToast(`Question ${qId}: Not quite yet. Try unlocking a hint!`);
+      }
+      saveState();
+      renderNavPills();
+    }
+
+    // =========================================================================
+    // 6. RENDERING INTERACTIVE QUESTIONS & WORKSHEET
+    // =========================================================================
+    function unlockNextHint(qId) {
+      const q = QUESTIONS_DATA.find((item) => item.id === qId);
+      const current = appState.hintsUnlocked[qId] || 0;
+      if (current < q.hints.length) {
+        appState.hintsUnlocked[qId] = current + 1;
+        saveState();
+        renderSingleQuestionCard(q);
+        renderKaTeX();
+      }
+    }
+
+    function toggleSolution(qId) {
+      appState.solutionsOpen[qId] = !appState.solutionsOpen[qId];
+      saveState();
+      const q = QUESTIONS_DATA.find((item) => item.id === qId);
+      renderSingleQuestionCard(q);
+      renderKaTeX();
+    }
+
+    let allSolutionsExpanded = false;
+    function toggleAllSolutions() {
+      allSolutionsExpanded = !allSolutionsExpanded;
+      QUESTIONS_DATA.forEach((q) => {
+        appState.solutionsOpen[q.id] = allSolutionsExpanded;
+      });
+      document.getElementById("toggle-all-sol-btn").textContent = allSolutionsExpanded
+        ? "Hide All Solutions"
+        : "Show All Solutions";
+      saveState();
+      renderAllQuestions();
+      renderKaTeX();
+    }
+
+    function handleInputChange(key, value) {
+      appState.inputs[key] = value;
+      // Keep print mirror updated immediately
+      const mirror = document.getElementById(`mirror_${key}`);
+      if (mirror) {
+        mirror.textContent = value || " ";
+      }
+      saveState();
+    }
+
+    function handleGeoSelectChange(stepKey, value) {
+      appState.geoProof[stepKey] = value;
+      saveState();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildQuestionCardInnerHtml(q) {
+      const unlockedCount = appState.hintsUnlocked[q.id] || 0;
+      const isSolOpen = !!appState.solutionsOpen[q.id];
+      const status = appState.checkedStatus[q.id];
+
+      let statusBadge = "";
+      if (status === "correct") {
+        statusBadge = `<span class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold px-2.5 py-1 rounded-full">✓ Mastered (${q.marks}/${q.marks}m)</span>`;
+      } else if (status === "partial") {
+        statusBadge = `<span class="bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold px-2.5 py-1 rounded-full">◐ Partially Correct</span>`;
+      }
+
+      const sectionColor =
+        q.section === "A(1)"
+          ? "bg-sky-100 text-sky-800 border-sky-200"
+          : q.section === "A(2)"
+          ? "bg-indigo-100 text-indigo-800 border-indigo-200"
+          : "bg-purple-100 text-purple-800 border-purple-200";
+
+      let hintsHtml = "";
+      for (let i = 0; i < unlockedCount; i++) {
+        hintsHtml += `
+          <div class="bg-amber-50/90 border-l-4 border-amber-500 p-3 rounded-r-lg text-sm text-amber-950">
+            <span class="font-bold text-amber-800">Hint ${i + 1}:</span> ${q.hints[i]}
+          </div>
+        `;
+      }
+
+      const workAreaId = `work_q${q.id}`;
+      const quickToolbarHtml = `
+        <div class="no-print flex flex-wrap items-center gap-1 bg-slate-100 p-1.5 rounded-t-lg border border-b-0 border-slate-300">
+          <span class="text-[11px] font-semibold text-slate-500 px-1.5">快速符號:</span>
+          ${QUICK_TOOLBAR_SYMBOLS.map(
+            (sym) => `
+            <button
+              type="button"
+              onmousedown="event.preventDefault()"
+              onclick="insertSymbol('${sym}', '${workAreaId}')"
+              class="px-2 py-0.5 bg-white hover:bg-indigo-50 active:bg-indigo-100 border border-slate-200 rounded text-xs font-bold text-slate-700 transition"
+            >${sym}</button>
+          `
+          ).join("")}
+        </div>
+      `;
+
+      const geoProofHtml = q.hasGeoProofSelectors
+        ? `
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 my-3 space-y-2.5 text-sm">
+          <div class="font-bold text-blue-900 flex items-center justify-between">
+            <span>Interactive Geometrical Proof Builder — Part (b):</span>
+            <span class="text-xs font-normal text-blue-700">Select the valid reason for each step</span>
+          </div>
+          <p class="text-slate-700">In $\\triangle ABC$ and $\\triangle CEF$:</p>
+          <div class="grid grid-cols-1 gap-2 pl-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span>1. $AB = AD + BD = 10 + 8 = 18\\text{ cm} = CE$</span>
+              <span class="text-xs text-slate-500">(proved in (a))</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span>2. $\\angle ABC = \\angle CEF$</span>
+              <select id="geo_q8_s1" onchange="handleGeoSelectChange('s1', this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white text-xs font-semibold text-slate-800">
+                <option value="">( Select reason )</option>
+                <option value="alt. ∠s, BD // EF">(alt. ∠s, BD // EF)</option>
+                <option value="corr. ∠s, BD // EF">(corr. ∠s, BD // EF)</option>
+                <option value="int. ∠s, BD // EF">(int. ∠s, BD // EF)</option>
+                <option value="vert. opp. ∠s">(vert. opp. ∠s)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span>3. $BC = EF$</span>
+              <select id="geo_q8_s2" onchange="handleGeoSelectChange('s2', this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white text-xs font-semibold text-slate-800">
+                <option value="">( Select reason )</option>
+                <option value="given">(given)</option>
+                <option value="common side">(common side)</option>
+                <option value="base ∠s, isos. △">(base ∠s, isos. △)</option>
+                <option value="radii">(radii)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span>$\\therefore \\triangle ABC \\cong \\triangle CEF$</span>
+              <select id="geo_q8_s3" onchange="handleGeoSelectChange('s3', this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white text-xs font-semibold text-slate-800">
+                <option value="">( Select congruence test )</option>
+                <option value="SSS">(SSS)</option>
+                <option value="SAS">(SAS)</option>
+                <option value="ASA">(ASA)</option>
+                <option value="RHS">(RHS)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 pt-1">
+              <span>Bonus check — if we subsequently deduce $AC = CF$, the reason is:</span>
+              <select id="geo_q8_s4" onchange="handleGeoSelectChange('s4', this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white text-xs font-semibold text-slate-800">
+                <option value="">( Select reason )</option>
+                <option value="corr. ∠s, ≅ △s">(corr. ∠s, ≅ △s)</option>
+                <option value="corr. sides, ≅ △s">(corr. sides, ≅ △s)</option>
+                <option value="sides opp. eq. ∠s">(sides opp. eq. ∠s)</option>
+                <option value="mid-pt. theorem">(mid-pt. theorem)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `
+        : "";
+
+      const subInputsHtml = q.subInputs
+        .map((sub) => {
+          const val = appState.inputs[`q${q.id}_${sub.key}`] || "";
+          return `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <label for="input_q${q.id}_${sub.key}" class="text-sm font-semibold text-slate-800 sm:w-56 shrink-0">
+              ${sub.label}
+            </label>
+            <input
+              id="input_q${q.id}_${sub.key}"
+              data-field-name="Q${q.id} ${sub.key}"
+              type="text"
+              value="${escapeHtml(val)}"
+              oninput="handleInputChange('q${q.id}_${sub.key}', this.value)"
+              placeholder="${sub.placeholder}"
+              class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+            />
+            <div id="badge_q${q.id}_${sub.key}" class="sm:w-48 text-right"></div>
+          </div>
+        `;
+        })
+        .join("");
+
+      const savedWork = appState.inputs[`q${q.id}_work`] || "";
+      const minRows = q.section === "A(1)" ? 6 : q.section === "A(2)" ? 8 : 10;
+
+      return `
+        <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="bg-slate-900 text-white font-extrabold text-sm sm:text-base px-3 py-1 rounded-lg">
+              Question ${q.id}
+            </span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md border ${sectionColor}">
+              Section ${q.section}
+            </span>
+            <span class="text-xs font-medium text-slate-500 hidden md:inline">
+              • ${q.topic}
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            ${statusBadge}
+            <span class="bg-white border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm px-3 py-1 rounded-lg">
+              (${q.marks} marks)
+            </span>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6">
+          <div class="${q.svgKey ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" : ""}">
+            <div class="${q.svgKey ? "lg:col-span-7" : ""} text-slate-900 text-base leading-relaxed">
+              ${q.promptHtml}
+            </div>
+            ${
+              q.svgKey
+                ? `<div class="lg:col-span-5 flex flex-col items-center justify-center">${SVG_DIAGRAMS[q.svgKey]}</div>`
+                : ""
+            }
+          </div>
+
+          <!-- Progressive Hints -->
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Step-by-Step Hints</span>
+                <span class="no-print text-xs text-slate-500">(${unlockedCount}/${q.hints.length} unlocked)</span>
+              </div>
+              <button
+                type="button"
+                onclick="unlockNextHint(${q.id})"
+                ${unlockedCount >= q.hints.length ? "disabled" : ""}
+                class="no-print text-xs font-semibold px-3 py-1.5 rounded-lg transition ${
+                  unlockedCount >= q.hints.length
+                    ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                    : "bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300"
+                }"
+              >
+                ${
+                  unlockedCount === 0
+                    ? "💡 Need a Hint? (Unlock Hint 1)"
+                    : unlockedCount < q.hints.length
+                    ? `💡 Unlock Next Hint (${unlockedCount + 1}/${q.hints.length})`
+                    : "✓ All Hints Unlocked"
+                }
+              </button>
+            </div>
+            ${hintsHtml ? `<div class="space-y-2">${hintsHtml}</div>` : ""}
+          </div>
+
+          <!-- Lined Writing Space -->
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="${workAreaId}" class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                Rough Work &amp; Structured Working Space (Auto-Saved)
+              </label>
+              <span class="no-print text-[11px] text-slate-400">Show all clear steps as in HKDSE Paper 1</span>
+            </div>
+            ${quickToolbarHtml}
+            <textarea
+              id="${workAreaId}"
+              data-field-name="Q${q.id} Working"
+              rows="${minRows}"
+              oninput="handleInputChange('q${q.id}_work', this.value)"
+              placeholder="Write your step-by-step mathematical working here..."
+              class="w-full exam-lined-pad rounded-t-none"
+            >${escapeHtml(savedWork)}</textarea>
+            <div id="mirror_q${q.id}_work" class="print-work-mirror">${escapeHtml(savedWork) || " "}</div>
+
+            ${geoProofHtml}
+
+            <div class="mt-3 space-y-2">
+              ${subInputsHtml}
+            </div>
+
+            <div class="no-print mt-4 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onclick="checkQuestionAnswers(${q.id})"
+                class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition"
+              >
+                ✓ Check My Answer
+              </button>
+
+              <button
+                type="button"
+                onclick="toggleSolution(${q.id})"
+                class="text-sm font-semibold px-4 py-2 rounded-xl border transition ${
+                  isSolOpen
+                    ? "bg-slate-800 text-white border-slate-800"
+                    : "bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-300"
+                }"
+              >
+                ${isSolOpen ? "▲ Hide Solution & Marking Scheme" : "▼ View Full Solution & Marking Scheme"}
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Solution & Official Marking Scheme -->
+          ${
+            isSolOpen
+              ? `
+            <div class="mt-5 bg-emerald-50/50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-emerald-200 pb-2.5">
+                <h4 class="font-extrabold text-emerald-950 text-base">
+                  Full Solution — Question ${q.id}
+                </h4>
+                <span class="text-xs font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
+                  Total: ${q.marks} Marks
+                </span>
+              </div>
+
+              <div class="text-slate-900 overflow-x-auto">
+                ${q.solutionHtml}
+              </div>
+
+              <div class="bg-white border border-emerald-200 rounded-xl overflow-hidden">
+                <div class="bg-emerald-100/80 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-emerald-950">
+                  Official-Style HKDSE Marking Scheme
+                </div>
+                <table class="w-full text-left text-xs sm:text-sm">
+                  <tbody class="divide-y divide-emerald-100">
+                    ${q.markingScheme
+                      .map(
+                        (m) => `
+                      <tr>
+                        <td class="px-3.5 py-2 font-mono font-extrabold text-emerald-700 w-20 align-top">${m.code}</td>
+                        <td class="px-3.5 py-2 text-slate-700">${m.desc}</td>
+                      </tr>
+                    `
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    function renderSingleQuestionCard(q) {
+      const card = document.getElementById(`question-card-${q.id}`);
+      if (card) {
+        card.innerHTML = buildQuestionCardInnerHtml(q);
+        if (q.hasGeoProofSelectors) {
+          ["s1", "s2", "s3", "s4"].forEach((k) => {
+            const sel = document.getElementById(`geo_q8_${k}`);
+            if (sel && appState.geoProof[k]) {
+              sel.value = appState.geoProof[k];
+            }
+          });
+        }
+      }
+    }
+
+    function renderAllQuestions() {
+      const container = document.getElementById("questions-list");
+      let currentSection = "";
+      let html = "";
+
+      QUESTIONS_DATA.forEach((q) => {
+        if (q.section !== currentSection) {
+          currentSection = q.section;
+          html += `
+            <div class="flex items-center gap-3 pt-2">
+              <div class="h-px flex-1 bg-slate-300"></div>
+              <span class="bg-slate-900 text-white text-xs sm:text-sm font-extrabold tracking-widest uppercase px-4 py-1.5 rounded-full shadow-sm">
+                SECTION ${currentSection} (35 marks)
+              </span>
+              <div class="h-px flex-1 bg-slate-300"></div>
+            </div>
+          `;
+        }
+
+        html += `
+          <article id="question-card-${q.id}" class="scroll-mt-28 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+            ${buildQuestionCardInnerHtml(q)}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      ["s1", "s2", "s3", "s4"].forEach((k) => {
+        const sel = document.getElementById(`geo_q8_${k}`);
+        if (sel && appState.geoProof[k]) {
+          sel.value = appState.geoProof[k];
+        }
+      });
+    }
+
+    function renderNavPills() {
+      const containers = {
+        "A(1)": document.getElementById("nav-pills-a1"),
+        "A(2)": document.getElementById("nav-pills-a2"),
+        B: document.getElementById("nav-pills-b")
+      };
+
+      Object.values(containers).forEach((el) => {
+        if (el) el.innerHTML = "";
+      });
+
+      QUESTIONS_DATA.forEach((q) => {
+        const st = appState.checkedStatus[q.id];
+        let pillStyle = "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+        if (st === "correct") {
+          pillStyle = "bg-emerald-600 text-white border-emerald-600 font-bold";
+        } else if (st === "partial") {
+          pillStyle = "bg-amber-400 text-slate-900 border-amber-500 font-bold";
+        } else if (st === "incorrect") {
+          pillStyle = "bg-rose-100 text-rose-800 border-rose-300";
+        }
+
+        const pill = document.createElement("a");
+        pill.href = `#question-card-${q.id}`;
+        pill.textContent = q.id;
+        pill.className = `w-6 h-6 flex items-center justify-center rounded-md border text-[11px] transition shrink-0 ${pillStyle}`;
+        if (containers[q.section]) {
+          containers[q.section].appendChild(pill);
+        }
+      });
+    }
+
+    function updateScoreHeader() {
+      let completed = 0;
+      let marks = 0;
+      QUESTIONS_DATA.forEach((q) => {
+        if (appState.checkedStatus[q.id] === "correct") {
+          completed++;
+          marks += q.marks;
+        }
+      });
+      document.getElementById("completed-count").textContent = completed;
+      document.getElementById("earned-marks").textContent = marks;
+    }
+
+    // =========================================================================
+    // 7. CONSOLIDATED PRINTABLE WORKSHEET AT THE BOTTOM
+    // =========================================================================
+    function renderConsolidatedWorksheet() {
+      const qContainer = document.getElementById("worksheet-questions-container");
+      const ansContainer = document.getElementById("worksheet-answer-key");
+
+      let currentSection = "";
+      let qHtml = "";
+
+      QUESTIONS_DATA.forEach((q) => {
+        if (q.section !== currentSection) {
+          currentSection = q.section;
+          qHtml += `
+            <div class="bg-slate-100 border-y-2 border-slate-800 py-1.5 px-3 font-extrabold text-sm uppercase tracking-wider text-slate-900">
+              Section ${currentSection} (35 marks)
+            </div>
+          `;
+        }
+
+        const lineCount = q.section === "A(1)" ? 7 : q.section === "A(2)" ? 10 : 12;
+        const writingLines = Array.from({ length: lineCount })
+          .map(() => `<div class="border-b border-slate-300 h-7"></div>`)
+          .join("");
+
+        qHtml += `
+          <div class="print-question-block border border-slate-200 rounded-xl p-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex-1">
+                <div class="font-extrabold text-slate-900 mb-1">
+                  ${q.id}. <span class="text-xs font-semibold text-slate-500">(${q.marks} marks)</span>
+                </div>
+                <div class="text-sm text-slate-900 leading-relaxed">
+                  ${q.promptHtml}
+                </div>
+              </div>
+              ${q.svgKey ? `<div class="w-56 shrink-0">${SVG_DIAGRAMS[q.svgKey]}</div>` : ""}
+            </div>
+            <div class="mt-3 pt-1">
+              ${writingLines}
+            </div>
+          </div>
+        `;
+      });
+
+      qContainer.innerHTML = qHtml;
+
+      ansContainer.innerHTML = QUESTIONS_DATA.map(
+        (q) => `
+        <div class="border border-slate-200 rounded-lg p-2.5 bg-slate-50 flex items-baseline gap-2">
+          <span class="font-extrabold text-slate-900 shrink-0">Q${q.id}.</span>
+          <span class="text-slate-800">${q.shortAnswer}</span>
+        </div>
+      `
+      ).join("");
+    }
+
+    // =========================================================================
+    // 8. ZERO-POPUP MULTI-PAGE PRINT & STANDALONE HTML/PDF DOWNLOADER
+    // =========================================================================
+    function handlePrintAction(mode) {
+      document.body.classList.remove("print-mode-full", "print-mode-worksheet");
+
+      if (mode === "full") {
+        // Expand all hints and solutions so the full study guide prints completely
+        QUESTIONS_DATA.forEach((q) => {
+          appState.hintsUnlocked[q.id] = q.hints.length;
+          appState.solutionsOpen[q.id] = true;
+        });
+        renderAllQuestions();
+        renderKaTeX();
+        document.body.classList.add("print-mode-full");
+      } else {
+        renderConsolidatedWorksheet();
+        renderKaTeX();
+        document.body.classList.add("print-mode-worksheet");
+      }
+
+      // Reveal helpful banner in case sandboxed iframe suppresses window.print()
+      const fallbackBar = document.getElementById("print-fallback-bar");
+      if (fallbackBar) {
+        fallbackBar.classList.remove("hidden");
+      }
+
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (err) {
+          console.warn("window.print() blocked by iframe sandbox:", err);
+          showToast("Preview iframe blocked direct print — click 'Download Printable File'!");
+        }
+      }, 200);
+    }
+
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("print-mode-full", "print-mode-worksheet");
+    });
+
+    function downloadStandalonePrintableHtml(mode) {
+      if (mode === "full") {
+        QUESTIONS_DATA.forEach((q) => {
+          appState.hintsUnlocked[q.id] = q.hints.length;
+          appState.solutionsOpen[q.id] = true;
+        });
+        renderAllQuestions();
+      } else {
+        renderConsolidatedWorksheet();
+      }
+
+      const sourceId =
+        mode === "full" ? "interactive-paper-container" : "printable-worksheet-section";
+      const sourceEl = document.getElementById(sourceId);
+      if (!sourceEl) return;
+
+      const clone = sourceEl.cloneNode(true);
+      clone.querySelectorAll(".no-print, textarea.exam-lined-pad").forEach((el) => el.remove());
+      clone.querySelectorAll(".print-work-mirror").forEach((el) => {
+        el.style.display = "block";
+      });
+
+      const title =
+        mode === "full"
+          ? "2026-DSE-MATH-CP-1-Full-Solutions-and-Marking-Scheme"
+          : "2026-DSE-MATH-CP-1-Student-Worksheet";
+
+      const standaloneDoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>${title}</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"><\/script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"><\/script>
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    body { font-family: Inter, -apple-system, sans-serif; background: #fff; color: #0f172a; }
+    .print-work-mirror {
+      display: block; white-space: pre-wrap; border: 1px solid #94a3b8; border-radius: 8px;
+      padding: 8px 12px; font-size: 13px; line-height: 26px; min-height: 110px;
+      background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 25px, #cbd5e1 26px);
+    }
+    .katex-display, svg, table { page-break-inside: avoid; break-inside: avoid; }
+    .print-page-break { page-break-before: always; break-before: page; }
+    @media print { .top-print-bar { display: none !important; } }
+  </style>
+</head>
+<body class="p-4 sm:p-8 max-w-4xl mx-auto">
+  <div class="top-print-bar mb-6 p-4 bg-slate-900 text-white rounded-xl flex items-center justify-between gap-4">
+    <div class="text-sm">
+      <strong>2026 HKDSE Math CP Paper 1</strong> — Ready for Multi-Page A4 Print / Save as PDF
+    </div>
+    <button onclick="window.print()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2 rounded-lg text-sm cursor-pointer">
+      🖨️ Print / Save as PDF
+    </button>
+  </div>
+  ${clone.innerHTML}
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  <\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([standaloneDoc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${title}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast(`Downloaded "${title}.html" — open it and press Ctrl+P / Cmd+P to save all pages as PDF!`);
+    }
+
+    // =========================================================================
+    // 9. KATEX RENDERER & INITIALIZATION
+    // =========================================================================
+    function renderKaTeX() {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderAllQuestions();
+      renderNavPills();
+      renderConsolidatedWorksheet();
+      updateScoreHeader();
+      setTimeout(renderKaTeX, 150);
+    });
+
+    window.addEventListener("load", renderKaTeX);
+  </script>
+</body>
+</html>
